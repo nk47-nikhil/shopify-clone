@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Shopify Polaris Exact Design Tokens & Typography
+   Extracted directly from Shopify Admin & User Screenshots
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core Polaris Palette */
+  --p-color-bg-app: #0e0e0e;
+  --p-color-bg-sidebar: #0e0e0e;
+  --p-color-bg-surface: #ffffff;
+  --p-color-bg-surface-secondary: #f7f7f7;
+  --p-color-bg-surface-tertiary: #f1f2f4;
+  --p-color-border-subtle: #e1e3e5;
+  --p-color-border-default: #d2d5d8;
+  --p-color-border-hover: #c9cccf;
+
+  /* Typography Colors */
+  --p-color-text: #303030;
+  --p-color-text-secondary: #616161;
+  --p-color-text-subdued: #8c9196;
+  --p-color-text-disabled: #a6acb2;
+
+  /* Exact Rich Darker Status Badges Sampled from Screenshot 1 */
+  /* Payment Pending (Darker, Saturated Orange-Amber) */
+  --p-badge-pending-bg: #ffbd73;
+  --p-badge-pending-border: #fca84e;
+  --p-badge-pending-text: #422400;
+  --p-badge-pending-dot: #422400;
+
+  /* Unfulfilled (Darker, Saturated Yellow) */
+  --p-badge-unfulfilled-bg: #ffe431;
+  --p-badge-unfulfilled-border: #ebd01a;
+  --p-badge-unfulfilled-text: #453a00;
+  --p-badge-unfulfilled-dot: #453a00;
+
+  /* Paid / Fulfilled (Green) */
+  --p-badge-success-bg: #bbf0d0;
+  --p-badge-success-border: #8de3ac;
+  --p-badge-success-text: #084c26;
+  --p-badge-success-dot: #084c26;
+
+  /* Voided (Gray) */
+  --p-badge-voided-bg: #e3e4e6;
+  --p-badge-voided-border: #c9cccf;
+  --p-badge-voided-text: #474747;
+  --p-badge-voided-dot: #616161;
+
+  /* Shopify Green & Blues */
+  --p-color-shopify-green: #008060;
+  --p-color-interactive-blue: #2c6ecb;
+  --p-color-sparkline-blue: #5c82e6;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--p-color-bg-app);
+  color: var(--p-color-text);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+/* Darker, Rich Badges */
+.badge-pending {
+  background-color: var(--p-badge-pending-bg) !important;
+  border: 1px solid var(--p-badge-pending-border) !important;
+  color: var(--p-badge-pending-text) !important;
+  font-weight: 500;
+}
+.badge-pending .badge-dot {
+  border: 1.5px solid var(--p-badge-pending-dot) !important;
+  background-color: transparent !important;
+}
+
+.badge-unfulfilled {
+  background-color: var(--p-badge-unfulfilled-bg) !important;
+  border: 1px solid var(--p-badge-unfulfilled-border) !important;
+  color: var(--p-badge-unfulfilled-text) !important;
+  font-weight: 500;
+}
+.badge-unfulfilled .badge-dot {
+  border: 1.5px solid var(--p-badge-unfulfilled-dot) !important;
+  background-color: transparent !important;
+}
+
+.badge-paid {
+  background-color: var(--p-badge-success-bg) !important;
+  border: 1px solid var(--p-badge-success-border) !important;
+  color: var(--p-badge-success-text) !important;
+  font-weight: 500;
+}
+.badge-paid .badge-dot {
+  background-color: var(--p-badge-success-dot) !important;
+}
+
+.badge-voided {
+  background-color: var(--p-badge-voided-bg) !important;
+  border: 1px solid var(--p-badge-voided-border) !important;
+  color: var(--p-badge-voided-text) !important;
+  font-weight: 500;
+}
+.badge-voided .badge-dot {
+  background-color: var(--p-badge-voided-dot) !important;
+}
+
+/* Pulse radar animation */
+@keyframes pulseRadar {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 128, 67, 0.6);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 5px rgba(16, 128, 67, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 128, 67, 0);
+  }
+}
+
+.radar-dot {
+  animation: pulseRadar 2s infinite;
+}
+
+/* Popover Animation */
+.popover-enter {
+  animation: popoverFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popoverFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Sparkline subtle draw animation */
+.sparkline-svg path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 0;
+  animation: drawLine 0.9s ease-out forwards;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

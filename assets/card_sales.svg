@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="100%" height="100%">
+  <defs>
+    <linearGradient id="c1_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b03b29"/>
+      <stop offset="60%" stop-color="#8a2e20"/>
+      <stop offset="100%" stop-color="#3a1e18"/>
+    </linearGradient>
+    <linearGradient id="cart_metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd500"/>
+      <stop offset="50%" stop-color="#ffb703"/>
+      <stop offset="100%" stop-color="#e09f00"/>
+    </linearGradient>
+    <linearGradient id="box1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0a96d"/>
+      <stop offset="100%" stop-color="#b87d4b"/>
+    </linearGradient>
+    <linearGradient id="box2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d49b5e"/>
+      <stop offset="100%" stop-color="#a36b3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#c1_bg)"/>
+  <!-- Floor shadow -->
+  <ellipse cx="160" cy="155" rx="110" ry="16" fill="rgba(0,0,0,0.3)"/>
+  
+  <!-- Yellow Hand Truck -->
+  <path d="M70 145 L150 40 L162 40 L82 145 Z" fill="url(#cart_metal)"/>
+  <path d="M145 35 Q165 20, 185 35 L190 42 Q175 30, 155 42 Z" fill="url(#cart_metal)"/>
+  <!-- Cart Crossbars -->
+  <rect x="110" y="75" width="40" height="8" rx="4" transform="rotate(-40 130 79)" fill="#ffaa00"/>
+  <rect x="90" y="105" width="45" height="8" rx="4" transform="rotate(-40 112 109)" fill="#ffaa00"/>
+  
+  <!-- Cardboard Box Bottom -->
+  <g transform="translate(100, 75) rotate(-15)">
+    <!-- Box Front -->
+    <polygon points="0,35 65,15 95,50 30,70" fill="url(#box1)"/>
+    <!-- Box Top -->
+    <polygon points="0,35 40,10 105,-10 65,15" fill="#f0c28d"/>
+    <!-- Box Side -->
+    <polygon points="65,15 105,-10 135,25 95,50" fill="url(#box2)"/>
+    <!-- Tape -->
+    <polygon points="20,22 55,2 75,18 40,38" fill="rgba(255,255,255,0.3)"/>
+  </g>
+
+  <!-- Cardboard Box Top Stacked -->
+  <g transform="translate(135, 45) rotate(8)">
+    <polygon points="0,30 55,10 80,40 25,60" fill="url(#box1)"/>
+    <polygon points="0,30 35,5 90,-15 55,10" fill="#f0c28d"/>
+    <polygon points="55,10 90,-15 115,15 80,40" fill="url(#box2)"/>
+    <polygon points="17,17 52,-3 68,12 33,32" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  
+  <!-- Cart Wheel -->
+  <circle cx="75" cy="145" r="18" fill="#1e1e1e"/>
+  <circle cx="75" cy="145" r="10" fill="#71717a"/>
+  <circle cx="75" cy="145" r="4" fill="#d4d4d8"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="100%" height="100%">
+  <rect width="320" height="180" fill="#f8fafc"/>
+  <ellipse cx="160" cy="155" rx="70" ry="14" fill="rgba(0,0,0,0.08)"/>
+  
+  <!-- 3D White Parcel Box with Stickers -->
+  <g transform="translate(100, 35)">
+    <!-- Top Face -->
+    <polygon points="60,0 125,25 65,55 0,28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Left Face -->
+    <polygon points="0,28 65,55 65,115 0,85" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Right Face -->
+    <polygon points="65,55 125,25 125,85 65,115" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Barcode Sticker on Left Face -->
+    <g transform="translate(15, 45) skewY(23)">
+      <rect width="32" height="22" fill="#ffffff" rx="2" stroke="#cbd5e1" stroke-width="0.5"/>
+      <rect x="4" y="4" width="2" height="14" fill="#0f172a"/>
+      <rect x="8" y="4" width="3" height="14" fill="#0f172a"/>
+      <rect x="13" y="4" width="1" height="14" fill="#0f172a"/>
+      <rect x="16" y="4" width="4" height="14" fill="#0f172a"/>
+      <rect x="22" y="4" width="2" height="14" fill="#0f172a"/>
+      <rect x="26" y="4" width="2" height="14" fill="#0f172a"/>
+    </g>
+
+    <!-- Green Stamp on Right Face -->
+    <g transform="translate(78, 62) skewY(-25)">
+      <circle cx="16" cy="16" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="6" y="19" font-family="monospace" font-size="8" font-weight="bold" fill="#15803d">SHOP</text>
+    </g>
+  </g>
+</svg>
