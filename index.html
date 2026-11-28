@@ -8,163 +8,144 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#0e0e0e] text-[#303030] h-screen flex overflow-hidden select-none">
+<body class="app-body text-[#303030] h-screen flex overflow-hidden select-none">
 
-  <!-- LEFT SIDEBAR (Shopify Polaris Dark Sidebar ~220px) -->
-  <aside class="w-[220px] flex-shrink-0 bg-[#0e0e0e] text-white flex flex-col justify-between h-full border-r border-[#1f1f1f] z-20">
-    <div class="flex flex-col flex-1 overflow-y-auto px-2.5 py-2.5">
-      
-      <!-- Top Logo Bar with Official Shopify Icon -->
-      <div class="flex items-center justify-between px-1.5 mb-2.5">
-        <div class="flex items-center gap-2">
-          <!-- Official Shopify Green Bag Icon - Bigger & High-Res Vector -->
-          <div class="w-[30px] h-[34px] flex items-center justify-center flex-shrink-0">
-            <img src="assets/shopify_icon.svg" class="w-full h-full object-contain" alt="Shopify">
-          </div>
-        </div>
-        <button type="button" class="text-[#8c9196] hover:text-white p-1 rounded-md hover:bg-[#1f1f1f] transition-colors" title="Toggle navigation">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
+  <!-- ============================================== -->
+  <!-- LEFT SIDEBAR (pixel-matched, 220px)            -->
+  <!-- ============================================== -->
+  <aside class="sb">
+    <div class="sb-scroll">
+
+      <!-- Logo + collapse toggle -->
+      <div class="sb-header">
+        <img src="assets/shopify_logo.png" class="sb-logo" alt="Shopify">
+        <button type="button" class="sb-toggle" title="Toggle navigation" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2.85" y="2.85" width="14.3" height="14.3" rx="4"/>
+            <path d="M7.25 6.4v7.2" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
-      <!-- Search Bar -->
-      <div class="relative mb-2.5">
-        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-[#8c9196]">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-        </div>
-        <input type="text" placeholder="Search" class="w-full bg-[#242424] text-[12px] text-gray-200 placeholder-[#8c9196] rounded-lg pl-8 pr-7 py-1.5 border border-[#333333] focus:outline-none focus:border-gray-400">
-        <span class="absolute inset-y-0 right-0 pr-2 flex items-center text-[10px] text-[#777777] font-mono">⌘K</span>
-      </div>
+      <!-- Search -->
+      <label class="sb-search">
+        <svg class="sb-search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.323 13.383a5.5 5.5 0 1 1 1.06-1.06l2.897 2.897a.75.75 0 1 1-1.06 1.06l-2.897-2.897Zm.677-4.383a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+        <input type="text" placeholder="Search" aria-label="Search">
+        <span class="sb-search-kbd">Ctrl K</span>
+      </label>
 
-      <!-- Navigation Links -->
-      <nav class="space-y-0.5 text-[13px]">
-        <!-- Home -->
-        <a href="#home" id="nav-home" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium bg-[#242424] text-white">
-          <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+      <!-- Primary navigation -->
+      <nav class="sb-nav">
+        <a href="#home" id="nav-home" class="sb-item is-active">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.25 9.35c0-.72.31-1.4.85-1.87l3.42-2.98a2.25 2.25 0 0 1 2.96 0l3.42 2.98c.54.47.85 1.15.85 1.87v4.4a2.5 2.5 0 0 1-2.5 2.5h-6.5a2.5 2.5 0 0 1-2.5-2.5v-4.4Z"/>
+            <path d="M7.9 13.1h4.2"/>
           </svg>
-          <span>Home</span>
+          <span class="sb-label">Home</span>
         </a>
 
-        <!-- Orders -->
-        <a href="#orders" id="nav-orders" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] font-normal text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors cursor-pointer">
-          <div class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
-            </svg>
-            <span>Orders</span>
-          </div>
-          <span id="nav-orders-badge" class="px-1.5 py-0.2 rounded-full text-[11px] font-medium bg-[#333333] text-gray-200">37</span>
+        <a href="#orders" id="nav-orders" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.976 3.5a2.75 2.75 0 0 0-2.72 2.347l-.662 4.46a8.75 8.75 0 0 0-.094 1.282v1.661a3.25 3.25 0 0 0 3.25 3.25h6.5a3.25 3.25 0 0 0 3.25-3.25v-1.66c0-.43-.032-.858-.095-1.283l-.66-4.46a2.75 2.75 0 0 0-2.72-2.347h-6.05Zm-1.237 2.567a1.25 1.25 0 0 1 1.237-1.067h6.048c.62 0 1.146.454 1.237 1.067l.583 3.933h-2.484a1.25 1.25 0 0 0-1.185.855l-.159.474a.25.25 0 0 1-.237.171h-1.558a.25.25 0 0 1-.237-.17l-.159-.475a1.25 1.25 0 0 0-1.185-.855h-2.484l.583-3.933Zm-.738 5.433-.001.09v1.66c0 .966.784 1.75 1.75 1.75h6.5a1.75 1.75 0 0 0 1.75-1.75v-1.75h-2.46l-.1.303a1.75 1.75 0 0 1-1.66 1.197h-1.56a1.75 1.75 0 0 1-1.66-1.197l-.1-.303h-2.46Z"/></svg>
+          <span class="sb-label">Orders</span>
+          <span id="nav-orders-badge" class="sb-badge">37</span>
         </a>
 
-        <!-- Submenu -->
-        <div id="orders-submenu" class="hidden pl-8 pr-2 py-0.5 space-y-0.5 text-[12px] text-[#8c9196]">
-          <a href="#orders" class="block py-1 hover:text-white transition-colors">Drafts</a>
-          <a href="#orders" class="block py-1 hover:text-white transition-colors">Abandoned checkouts</a>
+        <!-- Orders submenu (shown on Orders view) -->
+        <div id="orders-submenu" class="hidden">
+          <a href="#drafts" id="nav-drafts" class="sb-item sb-subitem"><span class="sb-label">Drafts</span></a>
+          <a href="#abandoned" id="nav-abandoned" class="sb-item sb-subitem"><span class="sb-label">Abandoned checkouts</span></a>
         </div>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
-          <span>Products</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M13 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/><path fill-rule="evenodd" d="M11.276 3.5a3.75 3.75 0 0 0-2.701 1.149l-4.254 4.417a2.75 2.75 0 0 0 .036 3.852l2.898 2.898a2.5 2.5 0 0 0 3.502.033l4.747-4.571a3.250 3.250 0 0 0 .996-2.341v-2.187a3.25 3.25 0 0 0-3.25-3.25h-1.974Zm-1.62 2.19a2.25 2.25 0 0 1 1.62-.69h1.974c.966 0 1.75.784 1.75 1.75v2.187c0 .475-.194.93-.536 1.26l-4.747 4.572a1 1 0 0 1-1.401-.014l-2.898-2.898a1.25 1.25 0 0 1-.016-1.75l4.253-4.418Z"/></svg>
+          <span class="sb-label">Products</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-          <span>Customers</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-2 3.5a2 2 0 1 1 4 0 2 2 0 0 1-4 0Z"/><path fill-rule="evenodd" d="M15.484 14.227a6.274 6.274 0 0 0-10.968 0l-.437.786a1.338 1.338 0 0 0 1.17 1.987h9.502a1.338 1.338 0 0 0 1.17-1.987l-.437-.786Zm-9.657.728a4.773 4.773 0 0 1 8.346 0l.302.545h-8.95l.302-.545Z"/></svg>
+          <span class="sb-label">Customers</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-          <span>Growth</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M4.5 11.5a5.5 5.5 0 0 1 7.434-5.15l.456-.981a1.5 1.5 0 0 1 .234-.36 7 7 0 0 0-8.766 9.852.75.75 0 0 0 1.315-.722 5.472 5.472 0 0 1-.673-2.639Z"/><path d="m15.084 6.689-.695 1.496a5.475 5.475 0 0 1 1.111 3.315c0 .958-.244 1.857-.673 2.64a.75.75 0 1 0 1.315.72 6.972 6.972 0 0 0 .858-3.36 6.976 6.976 0 0 0-1.916-4.811Z"/><path fill-rule="evenodd" d="M10 16a2 2 0 0 0 1.485-3.34l2.945-6.344a.75.75 0 1 0-1.36-.632l-2.935 6.32a2 2 0 1 0-.135 3.995Zm0-1.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z"/></svg>
+          <span class="sb-label">Growth</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M17 17h.01M7 17L17 7"/></svg>
-          <span>Discounts</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M12.78 8.28a.75.75 0 0 0-1.06-1.06l-4.5 4.5a.75.75 0 1 0 1.06 1.06l4.5-4.5Z"/><path d="M9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/><path fill-rule="evenodd" d="M12.094 3.514c-.822-1.790-3.366-1.790-4.188 0a.804.804 0 0 1-1.011.42c-1.848-.686-3.647 1.113-2.962 2.960a.804.804 0 0 1-.419 1.012c-1.790.822-1.790 3.366 0 4.188a.805.805 0 0 1 .42 1.011c-.686 1.848 1.113 3.647 2.960 2.962a.805.805 0 0 1 1.012.419c.822 1.790 3.366 1.790 4.188 0a.805.805 0 0 1 1.011-.42c1.848.686 3.647-1.113 2.962-2.960a.805.805 0 0 1 .419-1.012c1.790-.822 1.790-3.366 0-4.188a.805.805 0 0 1-.42-1.011c.686-1.848-1.113-3.647-2.960-2.962a.805.805 0 0 1-1.012-.419Zm-2.825.626a.804.804 0 0 1 1.462 0 2.304 2.304 0 0 0 2.896 1.200.804.804 0 0 1 1.034 1.034 2.304 2.304 0 0 0 1.199 2.895.804.804 0 0 1 0 1.462 2.304 2.304 0 0 0-1.200 2.896.805.805 0 0 1-1.034 1.034 2.304 2.304 0 0 0-2.895 1.199.804.804 0 0 1-1.462 0 2.304 2.304 0 0 0-2.896-1.200.804.804 0 0 1-1.033-1.034 2.305 2.305 0 0 0-1.200-2.895.804.804 0 0 1 0-1.462 2.304 2.304 0 0 0 1.200-2.896.804.804 0 0 1 1.033-1.033 2.304 2.304 0 0 0 2.896-1.200Z"/></svg>
+          <span class="sb-label">Discounts</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span>Content</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M12 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/><path fill-rule="evenodd" d="M7.42 3.5h5.16c.535 0 .98 0 1.345.03.38.03.736.098 1.073.27a2.75 2.75 0 0 1 1.202 1.202c.172.337.24.693.27 1.073.03.365.03.81.03 1.345v1.91c0 .535 0 .98-.03 1.345-.03.38-.098.736-.27 1.073a2.751 2.751 0 0 1-1.201 1.202c-.338.172-.694.24-1.074.27-.365.03-.81.03-1.345.03h-5.16c-.535 0-.98 0-1.345-.03-.38-.03-.736-.098-1.073-.27a2.75 2.75 0 0 1-1.202-1.201c-.172-.338-.24-.694-.27-1.074-.03-.365-.03-.81-.03-1.345v-1.91c0-.535 0-.98.03-1.345.03-.38.098-.736.27-1.073a2.75 2.75 0 0 1 1.202-1.202c.337-.172.693-.24 1.073-.27.365-.03.81-.03 1.345-.03Zm-1.223 1.525c-.287.023-.424.065-.514.111a1.25 1.25 0 0 0-.547.547c-.046.09-.088.227-.111.514-.024.296-.025.68-.025 1.253v1.548l.908-1.073a1.75 1.75 0 0 1 2.68.01l2.412 2.894 1.086-1.304a1.75 1.75 0 0 1 2.778.116l.135.192.001-.533v-1.85c0-.572 0-.957-.025-1.253-.023-.287-.065-.424-.111-.514a1.25 1.25 0 0 0-.546-.547c-.091-.046-.228-.088-.515-.111-.296-.024-.68-.025-1.253-.025h-5.1c-.572 0-.957 0-1.253.025Zm-.514 6.589a1.25 1.25 0 0 1-.516-.49l1.886-2.23a.25.25 0 0 1 .383.001l2.38 2.855h-2.366c-.572 0-.957 0-1.253-.025-.287-.023-.424-.065-.514-.111Zm6.867.136h-.365l1.054-1.265a.25.25 0 0 1 .397.017l.751 1.073a1.274 1.274 0 0 1-.07.039c-.09.046-.227.088-.514.111-.296.024-.68.025-1.253.025Z"/><path d="M4 15.75a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75Z"/><path d="M12.75 15a.75.75 0 0 0 0 1.5h2.5a.75.75 0 0 0 0-1.5h-2.5Z"/></svg>
+          <span class="sb-label">Content</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>Markets</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a7 7 0 0 1 12.584-4.222 2.013 2.013 0 0 0-1.604.427 5.528 5.528 0 0 0-1.105-.895 1.85 1.85 0 0 1-1.477.735.352.352 0 0 0-.353.353v.04c0 .587-.271 1.14-.736 1.499l-.462.356a.256.256 0 0 0 .153.457h1.877a3.482 3.482 0 0 0-.592 1.5h-1.285a1.755 1.755 0 0 1-1.07-3.144l.463-.356a.393.393 0 0 0 .152-.312v-.04c0-.885.62-1.624 1.449-1.808a5.497 5.497 0 0 0-5.73 2.613l1.999 1.999c.472.472.737 1.113.737 1.78v.518a.5.5 0 0 0 .5.5 2 2 0 0 1 2 2v1.478c.256-.024.508-.064.753-.121.028.546.277 1.035.658 1.379a7 7 0 0 1-8.911-6.736Zm1.5 0c0-.443.052-.875.152-1.288l1.55 1.55c.19.191.298.45.298.72v.518a2 2 0 0 0 2 2 .5.5 0 0 1 .5.5v1.41a5.502 5.502 0 0 1-4.5-5.41Z"/><path d="M15.25 7a.75.75 0 0 1 .75.75v.75h.75a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 0 0 1.5h.5a2.25 2.25 0 0 1 .25 4.486v.264a.75.75 0 0 1-1.5 0v-.25h-.75a.75.75 0 0 1 0-1.5h2a.75.75 0 0 0 0-1.5h-.5a2.25 2.25 0 0 1-.25-4.486v-.764a.75.75 0 0 1 .75-.75Z"/></svg>
+          <span class="sb-label">Markets</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-          <span>Analytics</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.952 3.5h.096c.182 0 .371 0 .543.034a1.75 1.75 0 0 1 1.375 1.375c.035.172.034.361.034.543v9.096c0 .182 0 .371-.034.543a1.75 1.75 0 0 1-1.375 1.376 2.825 2.825 0 0 1-.543.033h-.096c-.182 0-.371 0-.543-.034a1.75 1.75 0 0 1-1.375-1.375 2.824 2.824 0 0 1-.034-.543v-9.096c0-.182 0-.371.034-.543a1.75 1.75 0 0 1 1.375-1.375c.172-.035.361-.034.543-.034Zm-.253 1.505a.25.25 0 0 0-.194.194 8.217 8.217 0 0 0-.005.3v9.001a8.221 8.221 0 0 0 .005.3.25.25 0 0 0 .194.195l.053.003c.055.002.127.002.248.002s.193 0 .248-.002l.053-.003a.25.25 0 0 0 .194-.194l.003-.053a8.05 8.05 0 0 0 .002-.248v-9a8.046 8.046 0 0 0-.005-.3.25.25 0 0 0-.194-.195 8.217 8.217 0 0 0-.3-.005 8.216 8.216 0 0 0-.302.005Z"/><path fill-rule="evenodd" d="M5.452 9h.096c.182 0 .371 0 .543.034a1.75 1.75 0 0 1 1.375 1.375c.035.172.034.361.034.543v3.596c0 .182 0 .371-.034.543a1.75 1.75 0 0 1-1.375 1.376 2.825 2.825 0 0 1-.543.033h-.096c-.182 0-.371 0-.543-.034a1.75 1.75 0 0 1-1.375-1.375 2.824 2.824 0 0 1-.034-.543v-3.596c0-.182 0-.371.034-.543a1.75 1.75 0 0 1 1.375-1.375c.172-.035.361-.034.543-.034Zm-.253 1.505a.25.25 0 0 0-.194.194 8.217 8.217 0 0 0-.005.3v3.501a8.221 8.221 0 0 0 .005.3.25.25 0 0 0 .194.195l.053.003c.055.002.127.002.248.002s.193 0 .248-.002l.053-.003a.25.25 0 0 0 .194-.194l.003-.053c.002-.054.002-.127.002-.248v-3.5a8.208 8.208 0 0 0-.005-.3.25.25 0 0 0-.194-.195 8.045 8.045 0 0 0-.3-.005 8.045 8.045 0 0 0-.302.005Z"/><path fill-rule="evenodd" d="M14.5 6h-.048c-.182 0-.371 0-.543.034a1.75 1.75 0 0 0-1.375 1.375 2.825 2.825 0 0 0-.034.543v6.596c0 .182 0 .371.034.543a1.75 1.75 0 0 0 1.375 1.376c.172.034.361.033.543.033h.096c.182 0 .371 0 .543-.034a1.75 1.75 0 0 0 1.375-1.375c.035-.172.034-.36.034-.543v-6.596c0-.182 0-.371-.034-.543a1.75 1.75 0 0 0-1.375-1.375c-.172-.035-.361-.034-.543-.034h-.048Zm-.495 1.7a.25.25 0 0 1 .194-.195 8.221 8.221 0 0 1 .3-.005 8.217 8.217 0 0 1 .302.005.25.25 0 0 1 .194.194l.003.053c.002.055.002.127.002.248v6.5a8.05 8.05 0 0 1-.005.3.25.25 0 0 1-.194.195l-.053.003a8.046 8.046 0 0 1-.248.002c-.121 0-.193 0-.248-.002l-.053-.003a.25.25 0 0 1-.194-.194l-.003-.053a8.05 8.05 0 0 1-.002-.248v-6.5c0-.121 0-.193.002-.248l.003-.053v.002-.002Z"/></svg>
+          <span class="sb-label">Analytics</span>
         </a>
 
         <!-- Sales channels -->
-        <div class="pt-3 pb-1 px-2.5 text-[11px] font-semibold text-[#8c9196] flex items-center justify-between">
+        <div class="sb-section sb-section-sales">
           <span>Sales channels</span>
-          <svg class="w-3 h-3 text-[#555]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.72 14.53a.75.75 0 0 1 0-1.06l3.47-3.470-3.47-3.47a.75.75 0 0 1 1.06-1.060l4 4a.75.75 0 0 1 0 1.060l-4 4a.75.75 0 0 1-1.060 0Z"/></svg>
         </div>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span>Online Store</span>
+        <a href="#" class="sb-item">
+          <img src="assets/nav_online.png" class="sb-raster-icon" alt="">
+          <span class="sb-label">Online Store</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <span>Agentic</span>
+        <a href="#" class="sb-item">
+          <img src="assets/nav_agentic.png" class="sb-raster-icon" alt="">
+          <span class="sb-label">Agentic</span>
         </a>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>
-          <span>Facebook & Instagram</span>
+        <a href="#" class="sb-item">
+          <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 11.598c0 .92.186 1.729.564 2.345.464.755 1.212 1.257 2.396 1.257.997 0 1.755-.438 2.642-1.595.507-.66.763-1.06 1.776-2.818l.504-.874.124-.214.122.198 1.435 2.345c.482.79 1.11 1.668 1.646 2.162.697.645 1.329.796 2.04.796 1.146 0 1.827-.592 2.177-1.184.362-.613.574-1.388.574-2.444 0-1.775-.454-3.495-1.39-4.86-.854-1.247-1.97-1.912-3.143-1.912-.698 0-1.392.305-2.035.854-.435.37-.84.84-1.214 1.334-.46-.57-.89-1.006-1.305-1.338-.789-.63-1.544-.85-2.303-.85-1.312 0-2.455.836-3.247 2.031-.893 1.348-1.363 3.093-1.363 4.767Zm1.728.06c0 .598.134 1.057.31 1.335.23.364.572.518.922.518.45 0 .863-.11 1.657-1.185.449-.607.954-1.388 1.39-2.061.182-.283.352-.546.501-.77l.68-1.022a9.949 9.949 0 0 0-.823-1.029c-.41-.427-.94-.944-1.783-.944-.683 0-1.262.47-1.748 1.186-.686 1.014-1.106 2.523-1.106 3.973Zm8.113-2.316a29.206 29.206 0 0 0-.838-1.294l.142-.21c.747-1.088 1.412-1.698 2.239-1.698.763 0 1.458.494 1.994 1.304.755 1.14 1.098 2.737 1.098 4.175 0 1.01-.245 1.892-1.226 1.892-.387 0-.685-.15-1.11-.655-.33-.392-.895-1.225-1.888-2.843l-.41-.67Z"/></svg>
+          <span class="sb-label">Facebook &amp; Instagram</span>
+          <span class="sb-dot"></span>
         </a>
 
         <!-- Apps -->
-        <div class="pt-3 pb-1 px-2.5 text-[11px] font-semibold text-[#8c9196] flex items-center justify-between">
+        <div class="sb-section sb-section-apps">
           <span>Apps</span>
-          <svg class="w-3 h-3 text-[#555]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.72 14.53a.75.75 0 0 1 0-1.06l3.47-3.470-3.47-3.47a.75.75 0 0 1 1.06-1.060l4 4a.75.75 0 0 1 0 1.060l-4 4a.75.75 0 0 1-1.060 0Z"/></svg>
         </div>
 
-        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1 rounded-lg text-[13px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors">
-          <span class="w-2 h-2 rounded-full bg-[#008060] mr-0.5"></span>
-          <span>Releasit COD Form</span>
+        <a href="#" class="sb-item">
+          <img src="assets/nav_releasit.png" class="sb-raster-icon" alt="">
+          <span class="sb-label">Releasit COD Form</span>
+          <span class="sb-dot"></span>
         </a>
       </nav>
     </div>
 
-    <!-- Bottom Sidebar Section -->
-    <div class="p-2 border-t border-[#1f1f1f] bg-[#0e0e0e] relative">
-      <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] text-gray-300 hover:bg-[#1a1a1a] hover:text-white transition-colors mb-1">
-        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span>Settings</span>
+    <!-- Bottom: Settings + store switcher -->
+    <div class="sb-footer">
+      <a href="#" class="sb-item">
+        <svg class="sb-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-1.5 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/><path fill-rule="evenodd" d="M9.377 2.5c-.926 0-1.676.75-1.676 1.676v.688c0 .056-.043.17-.198.251-.153.08-.303.168-.448.262-.147.097-.268.076-.318.048l-.6-.346a1.676 1.676 0 0 0-2.29.613l-.622 1.08a1.676 1.676 0 0 0 .613 2.289l.648.374c.048.028.124.12.119.29a5.484 5.484 0 0 0 .005.465c.009.175-.07.27-.119.299l-.653.377a1.676 1.676 0 0 0-.613 2.29l.623 1.08a1.676 1.676 0 0 0 2.29.613l.7-.405c.048-.028.166-.048.312.043.115.071.233.139.353.202.155.08.198.195.198.251v.811c0 .926.75 1.676 1.676 1.676h1.246c.926 0 1.676-.75 1.676-1.676v-.81c0-.057.042-.171.197-.252.121-.063.239-.13.354-.202.146-.091.264-.07.312-.043l.7.405a1.676 1.676 0 0 0 2.29-.614l.623-1.08a1.676 1.676 0 0 0-.613-2.289l-.653-.377c-.05-.029-.128-.123-.119-.3a5.494 5.494 0 0 0 .005-.463c-.005-.171.07-.263.12-.291l.647-.374a1.676 1.676 0 0 0 .613-2.29l-.623-1.079a1.676 1.676 0 0 0-2.29-.613l-.6.346c-.049.028-.17.048-.318-.048a5.4 5.4 0 0 0-.448-.262c-.155-.081-.197-.195-.197-.251v-.688c0-.926-.75-1.676-1.676-1.676h-1.246Zm-.176 1.676c0-.097.078-.176.176-.176h1.246c.097 0 .176.079.176.176v.688c0 .728.462 1.298 1.003 1.58.11.058.219.122.323.19.517.337 1.25.458 1.888.09l.6-.346a.176.176 0 0 1 .24.064l.623 1.08a.176.176 0 0 1-.064.24l-.648.374c-.623.36-.888 1.034-.868 1.638a4.184 4.184 0 0 1-.004.337c-.032.615.23 1.31.867 1.677l.653.377a.176.176 0 0 1 .064.24l-.623 1.08a.176.176 0 0 1-.24.065l-.701-.405c-.624-.36-1.341-.251-1.855.069a3.91 3.91 0 0 1-.255.145c-.54.283-1.003.853-1.003 1.581v.811a.176.176 0 0 1-.176.176h-1.246a.176.176 0 0 1-.176-.176v-.81c0-.73-.462-1.3-1.003-1.582a3.873 3.873 0 0 1-.255-.146c-.514-.32-1.23-.428-1.855-.068l-.7.405a.176.176 0 0 1-.241-.065l-.623-1.08a.176.176 0 0 1 .064-.24l.653-.377c.637-.368.899-1.062.867-1.677a3.97 3.97 0 0 1-.004-.337c.02-.604-.245-1.278-.868-1.638l-.648-.374a.176.176 0 0 1-.064-.24l.623-1.08a.176.176 0 0 1 .24-.064l.6.346c.638.368 1.37.247 1.888-.09a3.85 3.85 0 0 1 .323-.19c.54-.282 1.003-.852 1.003-1.58v-.688Z"/></svg>
+        <span class="sb-label">Settings</span>
       </a>
 
       <!-- Profile Button (Switch Store Trigger) -->
-      <button type="button" id="store-profile-btn" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-[#1a1a1a] transition-all text-left group">
-        <div class="flex items-center gap-2 overflow-hidden">
-          <div id="current-store-avatar" class="w-6 h-6 rounded bg-[#e5a000] text-black font-bold text-[11px] flex items-center justify-center flex-shrink-0 shadow">
-            EM
-          </div>
-          <div class="truncate">
-            <span id="current-store-name" class="font-medium text-[12px] text-white block truncate">Store 01</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          <div class="relative">
-            <svg class="w-4 h-4 text-[#8c9196] group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-            </svg>
-            <span class="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#d72c0d] rounded-full text-[9px] font-bold text-white flex items-center justify-center">3</span>
-          </div>
-        </div>
+      <button type="button" id="store-profile-btn" class="sb-item sb-store">
+        <span id="current-store-avatar" class="sb-store-avatar bg-[#ffd607] text-[#4a3d00]">EMI</span>
+        <span id="current-store-name" class="sb-store-name">Store 01</span>
+        <span class="sb-bell">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="m7.252 14.424-2.446-.281c-1.855-.213-2.380-2.659-.778-3.616l.065-.038a2.887 2.887 0 0 0 1.407-2.480v-.509a4.5 4.5 0 0 1 9 0v.51c0 1.016.535 1.958 1.408 2.479l.065.038c1.602.957 1.076 3.403-.778 3.616l-2.543.292v.365a2.7 2.7 0 0 1-5.4 0v-.376Zm3.9.076h-2.4v.3a1.2 1.2 0 0 0 2.4 0v-.3Zm-3.152-1.5h4l3.024-.348a.452.452 0 0 0 .18-.837l-.065-.038a4.414 4.414 0 0 1-.747-.562 4.387 4.387 0 0 1-1.392-3.205v-.51a3 3 0 0 0-6 0v.51a4.387 4.387 0 0 1-2.138 3.767l-.065.038a.452.452 0 0 0 .18.838l3.023.347Z"/></svg>
+          <span class="sb-bell-count">3</span>
+        </span>
       </button>
 
       <!-- 7 STORES SWITCHER POPUP -->
-      <div id="store-switcher-modal" class="hidden absolute left-2 bottom-[68px] w-[330px] bg-[#1a1a1a] border border-[#2d2d2d] rounded-2xl shadow-2xl z-50 p-3 popover-enter">
+      <div id="store-switcher-modal" class="hidden absolute left-2 bottom-[48px] w-[330px] bg-[#1a1a1a] border border-[#2d2d2d] rounded-2xl shadow-2xl z-50 p-3 popover-enter">
         <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#2d2d2d]">
           <div>
             <h3 class="font-semibold text-xs text-white">Stores (7)</h3>
@@ -179,448 +160,447 @@
   </aside>
 
   <!-- MAIN CANVAS -->
-  <main class="flex-1 h-full overflow-hidden bg-[#0e0e0e] p-2 pl-0 flex flex-col">
+  <main class="app-main">
     <!-- Rounded White Container -->
-    <div class="flex-1 bg-white rounded-2xl shadow-lg flex flex-col overflow-hidden border border-[#262626] relative">
-      
+    <div class="app-panel">
+
       <!-- ============================================== -->
       <!-- PAGE 1: HOME VIEW                             -->
       <!-- ============================================== -->
-      <div id="view-home" class="flex-1 overflow-y-auto bg-white">
-        
-        <!-- Top Analytics Bar (matching screenshot 3) -->
-        <div class="border-b border-[#e1e3e5] px-6 py-3 bg-white">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            
-            <!-- Period dropdown pill -->
-            <div class="flex items-center gap-2">
-              <span id="home-date-banner" class="text-[12px] text-[#616161] hover:text-[#303030] hover:bg-[#f1f2f4] px-2.5 py-1 rounded cursor-pointer transition-colors flex items-center gap-1">
-                Last 60 days · All channels
-              </span>
+      <div id="view-home" class="hm flex-1 overflow-y-auto">
+        <div class="hm-inner">
+
+          <!-- Top metrics bar -->
+          <div class="hm-topbar">
+            <span id="home-date-banner" class="hm-period">Last 60 days · All channels</span>
+
+            <div class="hm-metrics" id="home-metrics">
+              <button type="button" class="hm-metric" data-metric="sessions" style="width:152.4px;--row-shift:9.6px">
+                <span class="hm-metric-label">Sessions</span>
+                <span class="hm-metric-row">
+                  <span id="home-sessions" class="hm-metric-value">737</span>
+                  <svg class="hm-spark" data-spark="sessions" viewBox="0 0 19.2 12" fill="none"></svg>
+                  <span id="home-sessions-growth" class="hm-metric-pct">+8.1K%</span>
+                </span>
+              </button>
+              <button type="button" class="hm-metric" data-metric="sales" style="width:152px;--row-shift:-20.4px">
+                <span class="hm-metric-label">Total sales</span>
+                <span class="hm-metric-row">
+                  <span id="home-sales" class="hm-metric-value">AED 2,812</span>
+                  <svg class="hm-spark" data-spark="sales" viewBox="0 0 19.2 12" fill="none"></svg>
+                </span>
+              </button>
+              <button type="button" class="hm-metric" data-metric="orders" style="width:145.6px;--row-shift:-7.6px">
+                <span class="hm-metric-label">Orders</span>
+                <span class="hm-metric-row">
+                  <span id="home-orders" class="hm-metric-value">52</span>
+                  <svg class="hm-spark" data-spark="orders" viewBox="0 0 19.2 12" fill="none"></svg>
+                </span>
+              </button>
+              <button type="button" class="hm-metric" data-metric="conversion" style="width:139.6px;--row-shift:-14px">
+                <span class="hm-metric-label">Conversion rate</span>
+                <span class="hm-metric-row">
+                  <span id="home-conv-rate" class="hm-metric-value">0%</span>
+                  <svg class="hm-spark" data-spark="conversion" viewBox="0 0 19.2 12" fill="none"></svg>
+                </span>
+              </button>
             </div>
 
-            <!-- 4 Metrics Row -->
-            <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
-              
-              <!-- Sessions -->
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-[12px] text-[#616161]">Sessions</div>
-                  <div class="flex items-baseline gap-1 mt-0.5">
-                    <span id="home-sessions" class="text-[13px] font-semibold text-[#303030]">1,78,783</span>
-                    <span id="home-sessions-growth" class="text-[11px] font-medium text-[#108043] flex items-center">
-                      <svg class="w-2.5 h-2.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-                      +14.7%
-                    </span>
-                  </div>
-                </div>
-                <svg class="w-10 h-4 text-[#108043]" viewBox="0 0 50 20" fill="none">
-                  <path d="M0 16 Q 12 18, 20 10 T 35 12 T 50 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
+            <div class="hm-live">
+              <span>Live visitors</span><strong>0</strong>
+              <svg viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="3.6" fill="#d9f7e4" stroke="#00a447" stroke-width="1.3"/>
+                <g fill="#00a447">
+                  <circle cx="8" cy="1.5" r="0.9"/><circle cx="11.82" cy="2.74" r="0.9"/><circle cx="14.18" cy="6" r="0.9"/>
+                  <circle cx="14.18" cy="10" r="0.9"/><circle cx="11.82" cy="13.26" r="0.9"/><circle cx="8" cy="14.5" r="0.9"/>
+                  <circle cx="4.18" cy="13.26" r="0.9"/><circle cx="1.82" cy="10" r="0.9"/><circle cx="1.82" cy="6" r="0.9"/>
+                  <circle cx="4.18" cy="2.74" r="0.9"/>
+                </g>
+              </svg>
+            </div>
+          </div>
 
-              <!-- Total Sales -->
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-[12px] text-[#616161]">Total sales</div>
-                  <div class="text-[13px] font-semibold text-[#303030] mt-0.5" id="home-sales">₹ 5,41,914</div>
-                </div>
-                <svg class="w-10 h-4 text-[#8c9196]" viewBox="0 0 50 20" fill="none">
-                  <path d="M0 18 Q 15 15, 25 8 T 40 10 T 50 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
+          <!-- Metric chart pop-up (shown on hover of a header metric) -->
+          <div class="hm-pop" id="home-metric-pop" role="dialog" aria-hidden="true">
+            <div class="hm-pop-head">
+              <div class="hm-pop-value"><span id="hm-pop-value">737</span><span id="hm-pop-pct" class="hm-pop-pct"></span></div>
+              <div class="hm-pop-title" id="hm-pop-title">Sessions over time</div>
+              <div class="hm-pop-desc" id="hm-pop-desc">Number of user sessions in your online store</div>
+            </div>
+            <button type="button" class="hm-pop-edit" aria-label="Edit metric">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M15.655 4.344a2.695 2.695 0 0 0-3.81 0l-.599.599-.009-.009-1.06 1.06.008.01-5.88 5.88a2.75 2.75 0 0 0-.805 1.944v1.922a.75.75 0 0 0 .75.75h1.922a2.75 2.75 0 0 0 1.944-.806l7.54-7.539a2.695 2.695 0 0 0 0-3.81Zm-4.409 2.72-5.88 5.88a1.25 1.25 0 0 0-.366.884v1.172h1.172c.331 0 .65-.132.883-.366l5.880-5.880-1.689-1.690Zm2.75.629.599-.599a1.195 1.195 0 1 0-1.690-1.689l-.598.599 1.690 1.689Z"/></svg>
+            </button>
+            <svg class="hm-pop-chart" id="hm-pop-chart" viewBox="0 0 621.6 440"></svg>
+            <div class="hm-pop-legend">
+              <i style="background:#00a0ee"></i><span id="hm-pop-range-cur">Oct 29 – Nov 28, 2026</span>
+              <i style="background:#73c6e8"></i><span id="hm-pop-range-prev">Sep 28 – Oct 28, 2026</span>
+            </div>
+          </div>
 
-              <!-- Orders -->
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-[12px] text-[#616161]">Orders</div>
-                  <div class="text-[13px] font-semibold text-[#303030] mt-0.5" id="home-orders">1,086</div>
-                </div>
-                <svg class="w-10 h-4 text-[#8c9196]" viewBox="0 0 50 20" fill="none">
-                  <path d="M0 17 Q 10 16, 22 12 T 38 6 T 50 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
+          <!-- Hero -->
+          <div class="hm-hero">
+            <h1 id="home-greeting">Hey there!</h1>
+            <p>Let’s continue growing your business.</p>
+          </div>
 
-              <!-- Conversion Rate -->
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-[12px] text-[#616161]">Conversion rate</div>
-                  <div class="text-[13px] font-semibold text-[#303030] mt-0.5" id="home-conv-rate">2.43%</div>
-                </div>
-                <svg class="w-10 h-4 text-[#8c9196]" viewBox="0 0 50 20" fill="none">
-                  <path d="M0 14 Q 14 16, 28 9 T 42 11 T 50 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
+          <!-- Sidekick composer -->
+          <div class="hm-sidekick">
+            <div class="hm-sidekick-placeholder">Work with Sidekick</div>
+            <img src="assets/sidekick_avatar.png" class="hm-sidekick-avatar" alt="Sidekick">
+            <div class="hm-sidekick-tools">
+              <button type="button" class="hm-tool hm-tool-recents">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 10.2a5.6 5.6 0 1 0 1.7-4.05"/><path d="M4.2 4.4v2.9h2.9"/><path d="M10.2 7.2v3.2l2.1 1.4"/></svg>
+                <span>Recents</span>
+              </button>
+              <span class="hm-tool-divider"></span>
+              <button type="button" class="hm-tool" aria-label="Add">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 4.6v10.8M4.6 10h10.8"/></svg>
+              </button>
+              <button type="button" class="hm-tool" aria-label="Dictate">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a3.25 3.25 0 0 0-3.25 3.25v2a3.25 3.25 0 0 0 6.5 0v-2a3.25 3.25 0 0 0-3.25-3.25Zm1.75 5.25a1.75 1.75 0 1 1-3.5 0v-2a1.75 1.75 0 1 1 3.5 0v2Z"/><path d="M5.5 8a.75.75 0 0 0-1.5 0v.25c0 3.06 2.29 5.585 5.25 5.954v1.546h-1.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5h-1.25v-1.546a6.001 6.001 0 0 0 5.25-5.954v-.25a.75.75 0 0 0-1.5 0v.25a4.5 4.5 0 1 1-9 0v-.25Z"/></svg>
+              </button>
+              <button type="button" class="hm-tool" aria-label="Voice mode">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4.4 8.6v2.8M7.2 5.6v8.8M10 3.8v12.4M12.8 6.6v6.8M15.6 8.6v2.8"/></svg>
+              </button>
+            </div>
+          </div>
 
+          <!-- Quick actions -->
+          <div class="hm-actions">
+            <button type="button" onclick="window.location.hash='#orders'" class="hm-pill">
+              <span>Fulfill orders</span>
+              <span id="home-fulfill-pill" class="hm-pill-count">37</span>
+            </button>
+            <button type="button" onclick="window.location.hash='#orders'" class="hm-pill">
+              <span>Capture payments</span>
+              <span id="home-capture-pill" class="hm-pill-count">37</span>
+            </button>
+          </div>
+
+          <!-- Cards -->
+          <div class="hm-grid">
+
+            <div class="hm-card">
+              <div class="hm-card-media"><img src="assets/home_card_payments.png" alt=""></div>
+              <div class="hm-card-body">
+                <h3 class="hm-card-title">Set up payments</h3>
+                <p class="hm-card-desc">Choose a payment provider to let customers pay by card or digital wallet.</p>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">Activate payments</button></div>
             </div>
 
-            <!-- Live Visitors -->
-            <div class="flex items-center gap-1.5 pl-3 border-l border-[#e1e3e5]">
-              <span class="text-[12px] text-[#616161]">Live visitors</span>
-              <span class="text-[12px] font-semibold text-[#303030]">0</span>
-              <span class="w-2 h-2 rounded-full bg-[#108043] radar-dot ml-0.5"></span>
+            <div class="hm-card">
+              <div class="hm-card-media"><img src="assets/home_card_shipping.png" alt=""></div>
+              <div class="hm-card-body">
+                <h3 class="hm-card-title">Review shipping rates</h3>
+                <p class="hm-card-desc">Look over the defaults set up for you based on your location.</p>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">Review rates</button></div>
+            </div>
+
+            <div class="hm-card">
+              <div class="hm-card-media">
+                <img src="assets/home_card_conversion.png" alt="">
+                <div class="hm-badge"><span class="hm-badge-ring"></span>0 tasks completed</div>
+              </div>
+              <div class="hm-card-body">
+                <h3 class="hm-card-title">Improve your conversion rate</h3>
+                <p class="hm-card-desc">Increase the percentage of visitors who purchase something from your online store.</p>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">Get started</button></div>
+            </div>
+
+            <div class="hm-card">
+              <div class="hm-card-media">
+                <img src="assets/home_card_india.png" alt="">
+                <div class="hm-badge"><span class="hm-badge-ring"></span>0 tasks completed</div>
+              </div>
+              <div class="hm-card-body">
+                <h3 class="hm-card-title">Optimize your store in India</h3>
+                <p class="hm-card-desc">Get set up to sell with Sidekick's step-by-step guidance, customized for your region.</p>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">Get started</button></div>
+            </div>
+
+            <div class="hm-card">
+              <div class="hm-card-media"><img src="assets/home_card_homepage.png" alt=""></div>
+              <div class="hm-card-body">
+                <h3 class="hm-card-title">Boost conversion with a customized homepage</h3>
+                <p class="hm-card-desc">Use apps to tailor your homepage and engage more visitors.</p>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">View guide</button></div>
+            </div>
+
+            <div class="hm-card">
+              <div class="hm-card-media">
+                <img src="assets/home_card_first10.png" alt="">
+                <div class="hm-badge"><span class="hm-badge-ring"></span>0 tasks completed</div>
+              </div>
+              <div class="hm-card-body">
+                <h3 class="hm-card-title">Get your first 10 sales</h3>
+                <p class="hm-card-desc">Don't forget, you can earn 0.5% back on all sales. Start growing and your plan can pay for itself.</p>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">Get started</button></div>
+            </div>
+
+            <div class="hm-card">
+              <div class="hm-card-media"><img src="assets/home_card_apps.png" alt=""></div>
+              <div class="hm-card-body">
+                <h3 class="hm-card-title">Increase visibility and conversion with apps</h3>
+                <p class="hm-card-desc">Find and keep customers with marketing, loyalty programs, and customer support apps.</p>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">View guide</button></div>
+            </div>
+
+            <div class="hm-card">
+              <div class="hm-card-body no-media">
+                <div class="hm-status"><span class="hm-status-ring"></span>0 of 5 tasks completed</div>
+                <h3 class="hm-card-title" style="margin-top:12px">Small tweaks. Big improvements.</h3>
+                <p class="hm-card-desc">Sidekick found a few quick wins to turn visitors into buyers.</p>
+                <ul class="hm-tasks">
+                  <li><svg class="hm-task-ring" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.6 2.55" stroke-linecap="round"/></svg><span>Add a size guide to shaper</span></li>
+                  <li><svg class="hm-task-ring" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.6 2.55" stroke-linecap="round"/></svg><span>Add a clear homepage introduction</span></li>
+                  <li><svg class="hm-task-ring" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.6 2.55" stroke-linecap="round"/></svg><span>Create buyer-facing category collections</span></li>
+                  <li><svg class="hm-task-ring" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.6 2.55" stroke-linecap="round"/></svg><span>Correct contact policy details</span></li>
+                  <li><svg class="hm-task-ring" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.6 2.55" stroke-linecap="round"/></svg><span>Set stock for sellable products</span></li>
+                </ul>
+              </div>
+              <div class="hm-card-foot"><button type="button" class="hm-btn">Get started</button></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- ============================================== -->
+      <!-- PAGE 2: ORDERS VIEW                            -->
+      <!-- ============================================== -->
+      <div id="view-orders" class="hidden op-view">
+        <div class="op-scroll">
+          <div class="op-page">
+
+            <!-- Title bar -->
+            <div class="op-titlebar">
+              <div class="op-title">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.976 3.5a2.75 2.75 0 0 0-2.72 2.347l-.662 4.46a8.75 8.75 0 0 0-.094 1.282v1.661a3.25 3.25 0 0 0 3.25 3.25h6.5a3.25 3.25 0 0 0 3.25-3.25v-1.66c0-.43-.032-.858-.095-1.283l-.66-4.46a2.75 2.75 0 0 0-2.72-2.347h-6.05Zm-1.237 2.567a1.25 1.25 0 0 1 1.237-1.067h6.048c.62 0 1.146.454 1.237 1.067l.583 3.933h-2.484a1.25 1.25 0 0 0-1.185.855l-.159.474a.25.25 0 0 1-.237.171h-1.558a.25.25 0 0 1-.237-.17l-.159-.475a1.25 1.25 0 0 0-1.185-.855h-2.484l.583-3.933Zm-.738 5.433-.001.09v1.66c0 .966.784 1.75 1.75 1.75h6.5a1.75 1.75 0 0 0 1.75-1.75v-1.75h-2.46l-.1.303a1.75 1.75 0 0 1-1.66 1.197h-1.56a1.75 1.75 0 0 1-1.66-1.197l-.1-.303h-2.46Z"/></svg>
+                <span>Orders</span>
+              </div>
+              <div class="op-actions">
+                <button type="button" class="op-btn op-btn-secondary">Export</button>
+                <button type="button" class="op-btn op-btn-primary">Create order</button>
+              </div>
+            </div>
+
+            <!-- Today KPI strip -->
+            <div class="op-kpis">
+              <button type="button" class="op-today">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.25" y="4.5" width="11.5" height="11" rx="3.4"/><path d="M4.5 8.6h11"/></svg>
+                <span>Today</span>
+              </button>
+              <div class="op-kpi-divider"></div>
+              <div class="op-kpi" style="left:149.6px">
+                <span class="op-kpi-label">Orders</span>
+                <span id="orders-count-today" class="op-kpi-value">0</span>
+                <span class="op-kpi-spark"></span>
+              </div>
+              <div class="op-kpi" style="left:374.4px">
+                <span class="op-kpi-label">Items ordered</span>
+                <span id="orders-items-today" class="op-kpi-value">0</span>
+                <span class="op-kpi-spark"></span>
+              </div>
+              <div class="op-kpi" style="left:599.2px">
+                <span class="op-kpi-label">Sales reversals</span>
+                <span id="orders-reversals-today" class="op-kpi-value">AED 0</span>
+                <span class="op-kpi-spark"></span>
+              </div>
+              <div class="op-kpi" style="left:824px">
+                <span class="op-kpi-label">Orders fulfilled</span>
+                <span id="orders-fulfilled-today" class="op-kpi-value">0</span>
+                <span class="op-kpi-spark"></span>
+              </div>
+              <div class="op-kpi" style="left:1048.8px">
+                <span class="op-kpi-label">Orders delivered</span>
+                <span id="orders-delivered-today" class="op-kpi-value">0</span>
+                <span class="op-kpi-spark"></span>
+              </div>
+            </div>
+
+            <!-- Search & filter bar -->
+            <div class="op-filterbar">
+              <button type="button" class="op-view-select" id="orders-view-select" aria-haspopup="true">
+                <span id="orders-view-label">All</span>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.884 4.323a1.25 1.25 0 0 0-1.768 0l-2.646 2.647a.75.75 0 0 0 1.06 1.06l2.47-2.47 2.47 2.47a.75.75 0 1 0 1.06-1.06l-2.646-2.647Z"/><path d="m13.53 13.03-2.646 2.647a1.25 1.25 0 0 1-1.768 0l-2.646-2.647a.75.75 0 0 1 1.06-1.06l2.47 2.47 2.47-2.47a.75.75 0 0 1 1.06 1.06Z"/></svg>
+              </button>
+              <div class="op-menu hidden" id="orders-view-menu">
+                <button type="button" data-tab="all" class="orders-filter-tab is-current">All</button>
+                <button type="button" data-tab="unfulfilled" class="orders-filter-tab">Unfulfilled</button>
+                <button type="button" data-tab="unpaid" class="orders-filter-tab">Unpaid</button>
+                <button type="button" data-tab="open" class="orders-filter-tab">Open</button>
+                <button type="button" data-tab="closed" class="orders-filter-tab">Closed</button>
+              </div>
+              <svg class="op-search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.323 13.383a5.5 5.5 0 1 1 1.06-1.06l2.897 2.897a.75.75 0 1 1-1.06 1.06l-2.897-2.897Zm.677-4.383a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+              <input type="text" id="orders-search-input" class="op-search-input" placeholder="Search and filter" aria-label="Search and filter">
+              <button type="button" class="op-icon-btn" aria-label="Edit columns">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 6.75c0-2.071 1.679-3.75 3.75-3.75h6.5c2.071 0 3.75 1.679 3.75 3.75v6.5c0 2.071-1.679 3.75-3.75 3.75h-6.5c-2.071 0-3.75-1.679-3.75-3.75v-6.5Zm3.75-2.25c-1.243 0-2.25 1.007-2.25 2.25v6.5c0 1.243 1.007 2.25 2.25 2.25h.5v-11h-.5Zm4.5 11h-2.5v-11h2.5v11Zm1.5 0h.5c1.243 0 2.25-1.007 2.25-2.25v-6.5c0-1.243-1.007-2.25-2.25-2.25h-.5v11Z"/></svg>
+              </button>
+            </div>
+
+            <!-- Orders table (scrolls horizontally) -->
+            <div class="op-table-wrap">
+              <table class="op-table" style="width:1483px">
+                <colgroup>
+                  <col style="width:43.2px"><col style="width:60.4px"><col style="width:53.2px"><col style="width:125.6px">
+                  <col style="width:209.6px"><col style="width:76.8px"><col style="width:121.6px"><col style="width:66.4px">
+                  <col style="width:168.8px"><col style="width:174.4px"><col style="width:65.6px"><col style="width:96px"><col style="width:221.4px">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th style="padding-left:14.4px"><input type="checkbox" id="select-all-orders" class="op-check" aria-label="Select all orders"></th>
+                    <th>Order</th>
+                    <th></th>
+                    <th class="op-th-sort">Date<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3.5a.75.75 0 0 1 .75.75v9.69l2.72-2.72a.75.75 0 0 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 0 1 1.06-1.06l2.72 2.72v-9.69a.75.75 0 0 1 .75-.75Z"/></svg></th>
+                    <th>Customer</th>
+                    <th>Fulfill by</th>
+                    <th>Channel</th>
+                    <th class="op-right">Total</th>
+                    <th style="padding-left:28px">Payment status</th>
+                    <th>Fulfillment status</th>
+                    <th>Items</th>
+                    <th>Delivery status</th>
+                    <th>Delivery method</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                  <!-- Rendered dynamically by app.js -->
+                </tbody>
+              </table>
             </div>
 
           </div>
         </div>
 
-        <!-- Home Content Body with larger prominent text & breathable spacing -->
-        <div class="max-w-4xl mx-auto px-6 py-10">
-          
-          <!-- Hero Title Section: Noticeably bigger matching original Shopify -->
-          <div class="text-center mb-6">
-            <h1 id="home-greeting" class="text-[30px] font-semibold text-[#1a1a1a] tracking-tight leading-tight">Good afternoon!</h1>
-            <p class="text-[30px] font-semibold text-[#1a1a1a] tracking-tight leading-tight mt-0.5">Let's continue growing your business.</p>
+        <!-- Floating pager + Sidekick -->
+        <div class="op-fade"></div>
+        <div class="op-pager">
+          <button type="button" disabled aria-label="Previous page"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.764 5.204a.75.75 0 0 1 .032 1.06l-3.516 3.736 3.516 3.736a.75.75 0 1 1-1.092 1.028l-4-4.25a.75.75 0 0 1 0-1.028l4-4.25a.75.75 0 0 1 1.06-.032Z"/></svg></button>
+          <span id="orders-pagination-label">1-50</span>
+          <button type="button" aria-label="Next page"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.72 14.53a.75.75 0 0 1 0-1.06l3.47-3.47-3.47-3.47a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 0 1-1.06 0Z"/></svg></button>
+        </div>
+        <div class="op-sidekick">
+          <img src="assets/sidekick_avatar.png" alt="">
+          <span class="op-sidekick-text">Work with Sidekick</span>
+          <div class="op-sidekick-tools">
+            <button type="button" aria-label="Add"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 5.25v9.5M5.25 10h9.5"/></svg></button>
+            <button type="button" aria-label="Dictate"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a3.25 3.25 0 0 0-3.25 3.25v2a3.25 3.25 0 0 0 6.5 0v-2a3.25 3.25 0 0 0-3.25-3.25Zm1.75 5.25a1.75 1.75 0 1 1-3.5 0v-2a1.75 1.75 0 1 1 3.5 0v2Z"/><path d="M5.5 8a.75.75 0 0 0-1.5 0v.25c0 3.06 2.29 5.585 5.25 5.954v1.546h-1.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5h-1.25v-1.546a6.001 6.001 0 0 0 5.25-5.954v-.25a.75.75 0 0 0-1.5 0v.25a4.5 4.5 0 1 1-9 0v-.25Z"/></svg></button>
+            <button type="button" aria-label="Voice mode"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.6 8.6v2.8M7.3 5.6v8.8M10 3.8v12.4M12.7 6.6v6.8M15.4 8.6v2.8"/></svg></button>
           </div>
-
-          <!-- Sidekick AI Center Box -->
-          <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-[#e1e3e5] shadow-[0_1px_3px_rgba(0,0,0,0.06)] p-4 mb-5">
-            <div class="text-[14px] text-[#8c9196] mb-10 px-1">
-              Work with Sidekick
-            </div>
-            <div class="flex items-center justify-between pt-2 text-[#616161]">
-              <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-md bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-white text-xs shadow-sm">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="9" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/><path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="white" stroke-width="1.5" fill="none"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="flex items-center gap-3 text-[12px]">
-                <button type="button" class="flex items-center gap-1 hover:text-[#303030]">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                  <span>Recents</span>
-                </button>
-                <span class="text-[#d2d5d8]">|</span>
-                <button type="button" class="hover:text-[#303030]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></button>
-                <button type="button" class="hover:text-[#303030]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3z"/></svg></button>
-                <button type="button" class="hover:text-[#303030]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg></button>
-              </div>
-            </div>
+          <span class="op-sidekick-div"></span>
+          <div class="op-sidekick-tools">
+            <button type="button" aria-label="Open Sidekick panel"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.4" y="3.4" width="13.2" height="13.2" rx="3.6"/><path d="M12.6 6.6v6.8" stroke-width="2.4" stroke-linecap="round"/></svg></button>
           </div>
-
-          <!-- Quick Action Buttons -->
-          <div class="flex items-center justify-center gap-2.5 mb-8">
-            <button type="button" onclick="window.location.hash='#orders'" class="px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white border border-[#d2d5d8] text-[#303030] hover:bg-[#f6f6f7] shadow-sm flex items-center gap-2">
-              <span>Fulfill orders</span>
-              <span id="home-fulfill-pill" class="px-1.5 py-0.2 rounded-full text-[11px] font-semibold bg-[#f1f2f4] text-[#616161]">37</span>
-            </button>
-            <button type="button" onclick="window.location.hash='#orders'" class="px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white border border-[#d2d5d8] text-[#303030] hover:bg-[#f6f6f7] shadow-sm flex items-center gap-2">
-              <span>Capture payments</span>
-              <span id="home-capture-pill" class="px-1.5 py-0.2 rounded-full text-[11px] font-semibold bg-[#f1f2f4] text-[#616161]">37</span>
-            </button>
-          </div>
-
-          <!-- Cards Grid with CRISP, HIGH-RES ILLUSTRATIONS (Zero Blur, No Duplicate Text!) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            
-            <!-- Card 1: Get your first 10 sales -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow">
-              <div>
-                <div class="w-full h-32 rounded-xl overflow-hidden border border-[#f1f2f4] relative mb-3">
-                  <div class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-medium">0 of tasks completed</div>
-                  <img src="assets/card_sales.svg" alt="Get your first 10 sales" class="w-full h-full object-cover">
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Get your first 10 sales</h3>
-                <p class="text-[12px] text-[#616161] mt-1 leading-relaxed">Don't forget, you can earn 0.5% back on all sales. Start growing and your plan can pay for itself.</p>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">Get started</button>
-              </div>
-            </div>
-
-            <!-- Card 2: Optimize your store in India -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow">
-              <div>
-                <div class="w-full h-32 rounded-xl overflow-hidden border border-[#f1f2f4] relative mb-3">
-                  <div class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-medium">0 of tasks completed</div>
-                  <img src="assets/card_india.svg" alt="Optimize your store in India" class="w-full h-full object-cover">
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Optimize your store in India</h3>
-                <p class="text-[12px] text-[#616161] mt-1 leading-relaxed">Get set up to sell with Sidekick's step-by-step guidance, customized for your region.</p>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">Get started</button>
-              </div>
-            </div>
-
-            <!-- Card 3: Set up payments -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow">
-              <div>
-                <div class="w-full h-32 rounded-xl overflow-hidden border border-[#f1f2f4] mb-3">
-                  <img src="assets/card_payments.svg" alt="Set up payments" class="w-full h-full object-cover">
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Set up payments</h3>
-                <p class="text-[12px] text-[#616161] mt-1 leading-relaxed">Choose a payment provider to let customers pay by card or digital wallet.</p>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">Activate payments</button>
-              </div>
-            </div>
-
-            <!-- Card 4: Review shipping rates -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow">
-              <div>
-                <div class="w-full h-32 rounded-xl overflow-hidden border border-[#f1f2f4] mb-3">
-                  <img src="assets/card_shipping.svg" alt="Review shipping rates" class="w-full h-full object-cover">
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Review shipping rates</h3>
-                <p class="text-[12px] text-[#616161] mt-1 leading-relaxed">Look over the defaults set up for you based on your location.</p>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">Review rates</button>
-              </div>
-            </div>
-
-            <!-- Card 5: Improve your conversion rate -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow">
-              <div>
-                <div class="w-full h-32 rounded-xl overflow-hidden border border-[#f1f2f4] relative mb-3">
-                  <div class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-medium">0 of tasks completed</div>
-                  <img src="assets/card_conversion.svg" alt="Improve your conversion rate" class="w-full h-full object-cover">
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Improve your conversion rate</h3>
-                <p class="text-[12px] text-[#616161] mt-1 leading-relaxed">Increase the percentage of visitors who purchase something from your online store.</p>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">Get started</button>
-              </div>
-            </div>
-
-            <!-- Card 6: Boost conversion with a customized homepage -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow">
-              <div>
-                <div class="w-full h-32 rounded-xl overflow-hidden border border-[#f1f2f4] mb-3">
-                  <img src="assets/card_homepage.svg" alt="Boost conversion with a customized homepage" class="w-full h-full object-cover">
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Boost conversion with a customized homepage</h3>
-                <p class="text-[12px] text-[#616161] mt-1 leading-relaxed">Use apps to tailor your homepage and engage more visitors.</p>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">View guide</button>
-              </div>
-            </div>
-
-            <!-- Card 7: Increase visibility and conversion with apps -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow">
-              <div>
-                <div class="w-full h-32 rounded-xl overflow-hidden border border-[#f1f2f4] mb-3">
-                  <img src="assets/card_apps.svg" alt="Increase visibility and conversion with apps" class="w-full h-full object-cover">
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Increase visibility and conversion with apps</h3>
-                <p class="text-[12px] text-[#616161] mt-1 leading-relaxed">Find and keep customers with marketing, loyalty programs, and customer support apps.</p>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">View guide</button>
-              </div>
-            </div>
-
-            <!-- Card 8: Small tweaks. Big improvements. -->
-            <div class="bg-white rounded-2xl border border-[#e1e3e5] p-3.5 flex flex-col justify-between hover:shadow-sm transition-shadow md:col-span-2">
-              <div>
-                <div class="flex items-center gap-1.5 mb-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full border border-[#8c9196]"></span>
-                  <span class="text-[11px] text-[#616161]">0 of 5 tasks completed</span>
-                </div>
-                <h3 class="font-semibold text-[13px] text-[#303030]">Small tweaks. Big improvements.</h3>
-                <p class="text-[12px] text-[#616161] mb-2.5">Sidekick found a few quick wins to turn visitors into buyers.</p>
-                
-                <ul class="space-y-1.5 text-[12px] text-[#303030]">
-                  <li class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full border border-[#8c9196] flex-shrink-0"></span>
-                    <span>Add a size guide to shaper</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full border border-[#8c9196] flex-shrink-0"></span>
-                    <span>Add a clear homepage introduction</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full border border-[#8c9196] flex-shrink-0"></span>
-                    <span>Create buyer-facing category collections</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full border border-[#8c9196] flex-shrink-0"></span>
-                    <span>Correct contact policy details</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full border border-[#8c9196] flex-shrink-0"></span>
-                    <span>Set stock for sellable products</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="mt-3">
-                <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm">Get started</button>
-              </div>
-            </div>
-
-          </div>
-
         </div>
       </div>
 
       <!-- ============================================== -->
-      <!-- PAGE 2: ORDERS VIEW (Right-Scrollable Table!)  -->
+      <!-- PAGE 3: DRAFTS VIEW                            -->
       <!-- ============================================== -->
-      <div id="view-orders" class="hidden flex-1 flex flex-col overflow-hidden bg-white">
-        
-        <!-- Header -->
-        <div class="px-5 py-3 flex items-center justify-between border-b border-[#e1e3e5]">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-[#303030]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
-            </svg>
-            <h1 class="text-[16px] font-semibold text-[#303030]">Orders</h1>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-[#303030] bg-white border border-[#c9cccf] hover:bg-[#f6f6f7] shadow-sm transition-colors">
-              Export
-            </button>
-            <button type="button" class="px-3 py-1 rounded-lg text-[12px] font-semibold text-white bg-[#1a1a1a] hover:bg-black shadow-sm transition-colors">
-              Create order
-            </button>
-          </div>
-        </div>
-
-        <!-- Today KPI Summary Row -->
-        <div class="px-5 py-2.5 border-b border-[#e1e3e5] bg-white flex items-center gap-3 overflow-x-auto">
-          
-          <!-- Dropdown Today pill -->
-          <button type="button" class="px-2.5 py-1 rounded-md bg-[#f1f2f4] border border-[#d2d5d8] text-[12px] font-medium text-[#303030] flex items-center gap-1.5 shadow-none hover:bg-gray-200 flex-shrink-0">
-            <svg class="w-3.5 h-3.5 text-[#616161]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-            <span>Today</span>
-          </button>
-
-          <!-- Metric: Orders -->
-          <div class="flex-1 min-w-[130px] p-2 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between">
-            <div>
-              <div class="text-[12px] text-[#616161]">Orders</div>
-              <div id="orders-count-today" class="text-[14px] font-semibold text-[#303030] mt-0.5">0</div>
-            </div>
-            <div class="w-12 h-[2px] bg-[#5c82e6] rounded-full self-end mb-1"></div>
-          </div>
-
-          <!-- Metric: Items ordered -->
-          <div class="flex-1 min-w-[130px] p-2 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between">
-            <div>
-              <div class="text-[12px] text-[#616161]">Items ordered</div>
-              <div id="orders-items-today" class="text-[14px] font-semibold text-[#303030] mt-0.5">0</div>
-            </div>
-            <div class="w-12 h-[2px] bg-[#5c82e6] rounded-full self-end mb-1"></div>
-          </div>
-
-          <!-- Metric: Sales reversals -->
-          <div class="flex-1 min-w-[130px] p-2 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between">
-            <div>
-              <div class="text-[12px] text-[#616161]">Sales reversals</div>
-              <div id="orders-reversals-today" class="text-[14px] font-semibold text-[#303030] mt-0.5">AED 0</div>
-            </div>
-            <div class="w-12 h-[2px] bg-[#5c82e6] rounded-full self-end mb-1"></div>
-          </div>
-
-          <!-- Metric: Orders fulfilled -->
-          <div class="flex-1 min-w-[130px] p-2 bg-white rounded-lg border border-[#e1e3e5] flex items-center justify-between">
-            <div>
-              <div class="text-[12px] text-[#616161]">Orders fulfilled</div>
-              <div id="orders-fulfilled-today" class="text-[14px] font-semibold text-[#303030] mt-0.5">0</div>
-            </div>
-            <div class="w-12 h-[2px] bg-[#5c82e6] rounded-full self-end mb-1"></div>
-          </div>
-
-          <!-- Paging arrows -->
-          <div class="flex items-center gap-0.5 flex-shrink-0">
-            <button type="button" class="p-1 rounded text-[#8c9196] hover:text-[#303030]">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <button type="button" class="p-1 rounded text-[#8c9196] hover:text-[#303030]">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-
-        </div>
-
-        <!-- Filters & Search Bar -->
-        <div class="px-5 py-2 border-b border-[#e1e3e5] flex flex-wrap items-center justify-between gap-3 bg-white">
-          
-          <div class="flex items-center gap-1">
-            <button type="button" data-tab="all" class="orders-filter-tab px-2.5 py-1 text-[12px] font-medium text-[#303030] bg-[#ebebeb] rounded cursor-pointer">All</button>
-            <button type="button" data-tab="unfulfilled" class="orders-filter-tab px-2.5 py-1 text-[12px] font-normal text-[#616161] hover:text-[#303030] rounded cursor-pointer">Unfulfilled</button>
-            <button type="button" data-tab="unpaid" class="orders-filter-tab px-2.5 py-1 text-[12px] font-normal text-[#616161] hover:text-[#303030] rounded cursor-pointer">Unpaid</button>
-            <button type="button" data-tab="open" class="orders-filter-tab px-2.5 py-1 text-[12px] font-normal text-[#616161] hover:text-[#303030] rounded cursor-pointer">Open</button>
-            <button type="button" data-tab="closed" class="orders-filter-tab px-2.5 py-1 text-[12px] font-normal text-[#616161] hover:text-[#303030] rounded cursor-pointer">Closed</button>
-          </div>
-
-          <div class="flex items-center gap-2 flex-1 max-w-sm ml-auto">
-            <div class="relative w-full">
-              <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-[#8c9196]">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
+      <div id="view-drafts" class="hidden op-view">
+        <div class="op-scroll">
+          <div class="op-page">
+            <div class="op-titlebar">
+              <div class="op-title">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M15.747 2.354c.195-.196.512-.196.707 0l1.060 1.060c.196.195.196.512 0 .707l-.956.957-1.768-1.767.957-.957Z"/><path d="m14.083 4.018 1.768 1.768-2.831 2.830c-.359.359-.84.568-1.348.585l-.772.025c-.144.005-.263-.113-.258-.258l.026-.772c.016-.507.225-.989.584-1.348l2.830-2.830Z"/><path fill-rule="evenodd" d="M6.976 5c-.62 0-1.146.454-1.237 1.067l-.583 3.933h2.484c.538 0 1.015.344 1.185.855l.159.474c.034.102.13.171.237.171h1.558c.108 0 .203-.069.237-.171l.159-.474c.17-.51.647-.855 1.185-.855h2.484l-.086-.578c-.06-.41.222-.79.632-.851.41-.061.791.222.852.632l.163 1.104c.063.425.095.853.095 1.282v1.661c0 1.795-1.455 3.25-3.25 3.25h-6.5c-1.795 0-3.25-1.455-3.25-3.25v-1.66c0-.43.032-.858.094-1.283l.661-4.460c.2-1.348 1.357-2.347 2.720-2.347h3.775c.414 0 .75.336.75.75s-.336.75-.75.75h-3.774Zm-1.976 6.590v-.09h2.460l.1.303c.239.715.908 1.197 1.660 1.197h1.560c.753 0 1.421-.482 1.660-1.197l.1-.303h2.460v1.750c0 .966-.784 1.750-1.750 1.750h-6.500c-.966 0-1.750-.784-1.750-1.750v-1.660Z"/></svg>
+                <span>Drafts</span>
               </div>
-              <input type="text" id="orders-search-input" placeholder="Search and filter" class="w-full pl-8 pr-3 py-1 text-[12px] bg-white border border-[#c9cccf] rounded-lg focus:outline-none focus:ring-1 focus:ring-black placeholder-[#8c9196]">
+            </div>
+            <div class="op-empty-card">
+              <img src="assets/drafts_empty.png" class="op-empty-illus" alt="">
+              <h2 class="op-empty-title">Manually create orders and invoices</h2>
+              <p class="op-empty-text">Use draft orders to take orders over the phone, email invoices to customers, and collect payments.</p>
+              <button type="button" class="op-btn op-btn-primary">Create draft order</button>
+            </div>
+            <a href="#drafts" class="op-learn">Learn more about creating draft orders</a>
+          </div>
+        </div>
+        <div class="op-sidekick">
+          <img src="assets/sidekick_avatar.png" alt="">
+          <span class="op-sidekick-text">Work with Sidekick</span>
+          <div class="op-sidekick-tools">
+            <button type="button" aria-label="Add"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 5.25v9.5M5.25 10h9.5"/></svg></button>
+            <button type="button" aria-label="Dictate"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a3.25 3.25 0 0 0-3.25 3.25v2a3.25 3.25 0 0 0 6.5 0v-2a3.25 3.25 0 0 0-3.25-3.25Zm1.75 5.25a1.75 1.75 0 1 1-3.5 0v-2a1.75 1.75 0 1 1 3.5 0v2Z"/><path d="M5.5 8a.75.75 0 0 0-1.5 0v.25c0 3.06 2.29 5.585 5.25 5.954v1.546h-1.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5h-1.25v-1.546a6.001 6.001 0 0 0 5.25-5.954v-.25a.75.75 0 0 0-1.5 0v.25a4.5 4.5 0 1 1-9 0v-.25Z"/></svg></button>
+            <button type="button" aria-label="Voice mode"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.6 8.6v2.8M7.3 5.6v8.8M10 3.8v12.4M12.7 6.6v6.8M15.4 8.6v2.8"/></svg></button>
+          </div>
+          <span class="op-sidekick-div"></span>
+          <div class="op-sidekick-tools">
+            <button type="button" aria-label="Open Sidekick panel"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.4" y="3.4" width="13.2" height="13.2" rx="3.6"/><path d="M12.6 6.6v6.8" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- PAGE 4: ABANDONED CHECKOUTS VIEW               -->
+      <!-- ============================================== -->
+      <div id="view-abandoned" class="hidden op-view">
+        <div class="op-scroll">
+          <div class="op-page">
+            <div class="op-titlebar">
+              <div class="op-title">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3.25 3a.75.75 0 0 0 0 1.5h1.612a.25.25 0 0 1 .248.22l1.040 8.737a1.75 1.75 0 0 0 1.738 1.543h6.362a.75.75 0 0 0 0-1.5h-6.362a.25.25 0 0 1-.248-.22l-.093-.78h6.350a2.75 2.75 0 0 0 2.743-2.540l.358-4.652a.75.75 0 0 0-1.496-.116l-.358 4.654a1.25 1.25 0 0 1-1.246 1.154h-6.530l-.768-6.457a1.75 1.75 0 0 0-1.738-1.543h-1.612Z"/><path d="M8.87 5.12a.75.75 0 0 0 0 1.060l1.320 1.320-1.320 1.320a.75.75 0 1 0 1.060 1.060l1.320-1.320 1.320 1.320a.75.75 0 0 0 1.060-1.060l-1.320-1.320 1.320-1.320a.75.75 0 0 0-1.060-1.060l-1.320 1.320-1.320-1.320a.75.75 0 0 0-1.060 0Z"/><path d="M10 17a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/><path d="M15 17a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+                <span>Abandoned checkouts</span>
+              </div>
+              <button type="button" class="op-btn op-btn-secondary op-select-btn">Incomplete<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.72 8.47a.75.75 0 0 1 1.06 0l3.47 3.47 3.47-3.47a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 0 1 0-1.06Z"/></svg></button>
+              <div class="op-actions">
+                <button type="button" class="op-btn op-btn-primary">Export</button>
+              </div>
             </div>
 
-            <button type="button" class="p-1.5 border border-[#c9cccf] rounded-lg text-[#616161] hover:bg-[#f6f6f7]">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
-              </svg>
-            </button>
-          </div>
+            <div class="op-filterbar" style="margin-top:15.2px">
+              <button type="button" class="op-view-select">
+                <span>All</span>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.884 4.323a1.25 1.25 0 0 0-1.768 0l-2.646 2.647a.75.75 0 0 0 1.06 1.06l2.47-2.47 2.47 2.47a.75.75 0 1 0 1.06-1.06l-2.646-2.647Z"/><path d="m13.53 13.03-2.646 2.647a1.25 1.25 0 0 1-1.768 0l-2.646-2.647a.75.75 0 0 1 1.06-1.06l2.47 2.47 2.47-2.47a.75.75 0 0 1 1.06 1.06Z"/></svg>
+              </button>
+              <svg class="op-search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.323 13.383a5.5 5.5 0 1 1 1.06-1.06l2.897 2.897a.75.75 0 1 1-1.06 1.06l-2.897-2.897Zm.677-4.383a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+              <input type="text" id="abandoned-search-input" class="op-search-input" placeholder="Search and filter" aria-label="Search and filter">
+              <button type="button" class="op-icon-btn" aria-label="Edit columns">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 6.75c0-2.071 1.679-3.75 3.75-3.75h6.5c2.071 0 3.75 1.679 3.75 3.75v6.5c0 2.071-1.679 3.75-3.75 3.75h-6.5c-2.071 0-3.75-1.679-3.75-3.75v-6.5Zm3.75-2.25c-1.243 0-2.25 1.007-2.25 2.25v6.5c0 1.243 1.007 2.25 2.25 2.25h.5v-11h-.5Zm4.5 11h-2.5v-11h2.5v11Zm1.5 0h.5c1.243 0 2.25-1.007 2.25-2.25v-6.5c0-1.243-1.007-2.25-2.25-2.25h-.5v11Z"/></svg>
+              </button>
+            </div>
 
-        </div>
-
-        <!-- RIGHT-SCROLLABLE ORDERS TABLE (Matching Screenshot 3) -->
-        <div class="flex-1 overflow-x-auto overflow-y-auto">
-          <table class="w-full min-w-[960px] w-full text-left border-collapse">
-            <thead class="bg-white border-b border-[#e1e3e5] sticky top-0 z-10 text-[12px] font-medium text-[#616161]">
-              <tr>
-                <th class="w-10 pl-4 pr-2 py-2.5">
-                  <input type="checkbox" id="select-all-orders" class="rounded-[3px] border-[#8c9196] text-[#1a1a1a] focus:ring-0 cursor-pointer w-4 h-4">
-                </th>
-                <th class="px-3.5 py-2.5 font-medium">Order</th>
-                <th class="px-3.5 py-2.5 font-medium whitespace-nowrap">Date ↓</th>
-                <th class="px-3.5 py-2.5 font-medium">Customer</th>
-                <th class="px-3.5 py-2.5 font-medium">Fulfill by</th>
-                <th class="px-3.5 py-2.5 font-medium">Channel</th>
-                <th class="px-3.5 py-2.5 font-medium">Total</th>
-                <th class="px-3.5 py-2.5 font-medium">Payment status</th>
-                <th class="px-3.5 py-2.5 font-medium pr-4">Fulfillment status</th>
-              </tr>
-            </thead>
-            <tbody id="orders-table-body">
-              <!-- Rendered dynamically by app.js -->
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Footer Pagination -->
-        <div class="px-5 py-2.5 border-t border-[#e1e3e5] bg-white flex items-center justify-between text-[12px] text-[#616161]">
-          <div class="flex items-center gap-2">
-            <button type="button" class="p-1 rounded text-[#8c9196] hover:text-[#303030]">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <span id="orders-pagination-label" class="text-[#303030]">1-50</span>
-            <button type="button" class="p-1 rounded text-[#303030] hover:text-black">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </button>
+            <div class="op-table-wrap">
+              <table class="op-table" style="width:100%;min-width:1277.6px">
+                <colgroup>
+                  <col style="width:43.2px"><col style="width:191.2px"><col style="width:179.2px"><col style="width:332.8px">
+                  <col style="width:179.2px"><col style="width:154.4px"><col style="width:162.4px"><col style="width:35.2px">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th style="padding-left:14.4px"><input type="checkbox" id="select-all-abandoned" class="op-check" aria-label="Select all checkouts"></th>
+                    <th>Checkout</th>
+                    <th>Created</th>
+                    <th>Customer name</th>
+                    <th>Region</th>
+                    <th>Recovery status</th>
+                    <th class="op-right">Total price</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="abandoned-table-body"></tbody>
+              </table>
+            </div>
           </div>
         </div>
-
-        <!-- Sticky Floating Sidekick Pill -->
-        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur border border-[#d2d5d8] rounded-full px-3.5 py-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.1)] flex items-center gap-2.5 text-[12px] text-[#303030] z-20">
-          <div class="w-4 h-4 rounded-md bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-white shadow-sm">
-            <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/></svg>
+        <div class="op-sidekick">
+          <img src="assets/sidekick_avatar.png" alt="">
+          <span class="op-sidekick-text">Work with Sidekick</span>
+          <div class="op-sidekick-tools">
+            <button type="button" aria-label="Add"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 5.25v9.5M5.25 10h9.5"/></svg></button>
+            <button type="button" aria-label="Dictate"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a3.25 3.25 0 0 0-3.25 3.25v2a3.25 3.25 0 0 0 6.5 0v-2a3.25 3.25 0 0 0-3.25-3.25Zm1.75 5.25a1.75 1.75 0 1 1-3.5 0v-2a1.75 1.75 0 1 1 3.5 0v2Z"/><path d="M5.5 8a.75.75 0 0 0-1.5 0v.25c0 3.06 2.29 5.585 5.25 5.954v1.546h-1.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5h-1.25v-1.546a6.001 6.001 0 0 0 5.25-5.954v-.25a.75.75 0 0 0-1.5 0v.25a4.5 4.5 0 1 1-9 0v-.25Z"/></svg></button>
+            <button type="button" aria-label="Voice mode"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.6 8.6v2.8M7.3 5.6v8.8M10 3.8v12.4M12.7 6.6v6.8M15.4 8.6v2.8"/></svg></button>
           </div>
-          <span class="font-normal text-[#616161]">Work with Sidekick</span>
-          <div class="flex items-center gap-2 text-[#8c9196] border-l border-[#e1e3e5] pl-2">
-            <button type="button" class="hover:text-[#303030]"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></button>
-            <button type="button" class="hover:text-[#303030]"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3z"/></svg></button>
-            <button type="button" class="hover:text-[#303030]"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg></button>
-            <button type="button" class="hover:text-[#303030]"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg></button>
+          <span class="op-sidekick-div"></span>
+          <div class="op-sidekick-tools">
+            <button type="button" aria-label="Open Sidekick panel"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.4" y="3.4" width="13.2" height="13.2" rx="3.6"/><path d="M12.6 6.6v6.8" stroke-width="2.4" stroke-linecap="round"/></svg></button>
           </div>
         </div>
-
       </div>
 
     </div>
