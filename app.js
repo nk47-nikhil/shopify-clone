@@ -17,10 +17,10 @@ const STORES_DATA = {
     growthOrders: "+12.5%",
     growthConversion: "+0.3%",
     pendingOrdersCount: 37,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 18,
+    todayItems: 18,
     todaySalesReversals: "₹ 0",
-    todayFulfilled: 0,
+    todayFulfilled: 14,
     todayDelivered: 0,
     currencySymbol: "₹",
     avatarBg: "bg-[#e5a000]",
@@ -50,11 +50,11 @@ const STORES_DATA = {
     growthSales: "+34.1%",
     growthOrders: "+26.8%",
     growthConversion: "+0.8%",
-    pendingOrdersCount: 64,
-    todayOrders: 0,
-    todayItems: 0,
+    pendingOrdersCount: 42,
+    todayOrders: 42,
+    todayItems: 42,
     todaySalesReversals: "₹ 0",
-    todayFulfilled: 0,
+    todayFulfilled: 34,
     todayDelivered: 0,
     currencySymbol: "₹",
     avatarBg: "bg-[#008060]",
@@ -85,10 +85,10 @@ const STORES_DATA = {
     growthOrders: "+7.9%",
     growthConversion: "+0.15%",
     pendingOrdersCount: 22,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 28,
+    todayItems: 28,
     todaySalesReversals: "₹ 0",
-    todayFulfilled: 0,
+    todayFulfilled: 22,
     todayDelivered: 0,
     currencySymbol: "₹",
     avatarBg: "bg-[#2c6ecb]",
@@ -118,10 +118,10 @@ const STORES_DATA = {
     growthOrders: "+19.4%",
     growthConversion: "+0.5%",
     pendingOrdersCount: 45,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 23,
+    todayItems: 23,
     todaySalesReversals: "₹ 0",
-    todayFulfilled: 0,
+    todayFulfilled: 18,
     todayDelivered: 0,
     currencySymbol: "₹",
     avatarBg: "bg-[#8040b2]",
@@ -151,10 +151,10 @@ const STORES_DATA = {
     growthOrders: "+48.9%",
     growthConversion: "+0.92%",
     pendingOrdersCount: 118,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 83,
+    todayItems: 83,
     todaySalesReversals: "₹ 0",
-    todayFulfilled: 0,
+    todayFulfilled: 65,
     todayDelivered: 0,
     currencySymbol: "₹",
     avatarBg: "bg-[#d72c0d]",
@@ -184,10 +184,10 @@ const STORES_DATA = {
     growthOrders: "+6.0%",
     growthConversion: "+0.2%",
     pendingOrdersCount: 19,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 22,
+    todayItems: 22,
     todaySalesReversals: "₹ 0",
-    todayFulfilled: 0,
+    todayFulfilled: 17,
     todayDelivered: 0,
     currencySymbol: "₹",
     avatarBg: "bg-[#5c6ac4]",
@@ -217,10 +217,10 @@ const STORES_DATA = {
     growthOrders: "+36.3%",
     growthConversion: "+1.2%",
     pendingOrdersCount: 52,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 71,
+    todayItems: 71,
     todaySalesReversals: "₹ 0",
-    todayFulfilled: 0,
+    todayFulfilled: 55,
     todayDelivered: 0,
     currencySymbol: "₹",
     avatarBg: "bg-[#00848e]",
@@ -250,10 +250,10 @@ const STORES_DATA = {
     growthOrders: "+28.5%",
     growthConversion: "+0.95%",
     pendingOrdersCount: 88,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 126,
+    todayItems: 126,
     todaySalesReversals: "AED 0",
-    todayFulfilled: 0,
+    todayFulfilled: 98,
     todayDelivered: 0,
     currencySymbol: "AED",
     avatarBg: "bg-[#b28b00]",
@@ -284,10 +284,10 @@ const STORES_DATA = {
     growthOrders: "+18.6%",
     growthConversion: "+0.42%",
     pendingOrdersCount: 42,
-    todayOrders: 0,
-    todayItems: 0,
+    todayOrders: 29,
+    todayItems: 29,
     todaySalesReversals: "AED 0",
-    todayFulfilled: 0,
+    todayFulfilled: 22,
     todayDelivered: 0,
     currencySymbol: "AED",
     avatarBg: "bg-[#108043]",
@@ -385,29 +385,32 @@ function generateOrdersForStore(store) {
     });
   }
   const orders = [];
-  const startOrderNum = store.startOrderNum || 1052;
+  const startOrderNum = store.startOrderNum || store.totalOrders || 1052;
   const price = store.productPrice;
   const custPool = store.customerPool || ["Customer A", "Customer B"];
 
-  const orderDatesList = [
-    "Nov 16 at 6:22 pm",
-    "Nov 16 at 5:52 am",
-    "Nov 15 at 6:36 am",
-    "Nov 15 at 4:29 am",
-    "Nov 15 at 12:55 am",
-    "Nov 14 at 1:09 pm",
-    "Nov 13 at 11:06 pm",
-    "Nov 13 at 9:21 pm",
-    "Nov 13 at 1:27 pm",
-    "Nov 13 at 12:17 pm",
-    "Nov 13 at 5:20 am",
-    "Nov 13 at 1:45 am",
-    "Nov 13 at 12:05 am",
-    "Nov 12 at 8:54 pm",
-    "Nov 12 at 3:15 pm",
-    "Nov 11 at 10:20 am",
-    "Nov 10 at 4:45 pm"
+  const times = [
+    "7:45 pm", "6:22 pm", "5:50 pm", "5:12 pm", "4:35 pm", "4:02 pm",
+    "3:41 pm", "3:15 pm", "2:48 pm", "2:20 pm", "1:55 pm", "1:27 pm",
+    "12:50 pm", "12:17 pm", "11:42 am", "11:05 am", "10:30 am", "10:02 am",
+    "9:45 am", "9:18 am", "8:50 am", "8:15 am", "7:30 am", "6:52 am",
+    "5:20 am", "4:29 am", "3:15 am", "2:04 am", "1:45 am", "12:55 am"
   ];
+  
+  const todayCount = Math.min(store.todayOrders || 15, 25);
+  const orderDatesList = [];
+  for (let t = 0; t < todayCount; t++) {
+    orderDatesList.push(`Today at ${times[t % times.length]}`);
+  }
+  for (let t = 0; t < 12; t++) {
+    orderDatesList.push(`Yesterday at ${times[t % times.length]}`);
+  }
+  const pastDays = ["Nov 28", "Nov 27", "Nov 26", "Nov 25", "Nov 24", "Nov 23", "Nov 22", "Nov 21", "Nov 20", "Nov 19", "Nov 18", "Nov 17", "Nov 16", "Nov 15"];
+  for (let d of pastDays) {
+    for (let t = 0; t < 2; t++) {
+      orderDatesList.push(`${d} at ${times[(t * 5) % times.length]}`);
+    }
+  }
 
   for (let i = 0; i < 50; i++) {
     const orderNum = startOrderNum - i;
@@ -653,6 +656,11 @@ function applyStoreData() {
   const ordersDeliveredToday = document.getElementById("orders-delivered-today");
   if (ordersDeliveredToday) {
     ordersDeliveredToday.textContent = store.todayDelivered || 0;
+  }
+
+  const ordersPaginationLabel = document.getElementById("orders-pagination-label");
+  if (ordersPaginationLabel) {
+    ordersPaginationLabel.textContent = `1-50 of ${store.orderCount || store.totalOrders}`;
   }
 
   // Re-render orders table with store-specific orders
