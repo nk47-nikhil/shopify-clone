@@ -406,6 +406,14 @@ function init() {
     currentStoreId = parseInt(savedStore, 10);
   }
 
+  const savedPeriod = localStorage.getItem("shopify_selected_period");
+  if (savedPeriod) {
+    currentPeriod = savedPeriod;
+  } else {
+    const store = STORES_DATA[currentStoreId] || STORES_DATA[2];
+    currentPeriod = store.period.includes("30") ? "30days" : (store.period.includes("60") ? "60days" : "90days");
+  }
+
   setupEventListeners();
   setupMetricPopup();
   renderStoreSwitcherList();
@@ -621,6 +629,56 @@ function renderAbandonedTable() {
 }
 
 // Apply Store Data to entire UI
+// Dynamic Date Range Calculation
+let currentPeriod = "90days";
+
+function getStoreMetricsForPeriod(store, period) {
+  // Base days for this store
+  let baseDays = 90;
+  if (store.period.includes("30")) baseDays = 30;
+  else if (store.period.includes("60")) baseDays = 60;
+  else if (store.period.includes("90")) baseDays = 90;
+
+  let targetDays = 90;
+  if (period === "today") targetDays = 1;
+  else if (period === "7days") targetDays = 7;
+  else if (period === "30days") targetDays = 30;
+  else if (period === "60days") targetDays = 60;
+  else if (period === "90days") targetDays = 90;
+
+  const ratio = targetDays / baseDays;
+
+  const baseOrders = store.totalOrders || parseNum(store.orderCount);
+  const baseSessions = parseNum(store.sessions);
+  const baseSales = store.totalSalesRaw || (baseOrders * store.productPrice);
+
+  let orders = Math.round(baseOrders * ratio);
+  let sessions = Math.round(baseSessions * ratio);
+  let salesRaw = Math.round(baseSales * ratio);
+
+  // Exact figures when matching baseline
+  if (targetDays === baseDays) {
+    orders = baseOrders;
+    sessions = baseSessions;
+    salesRaw = baseSales;
+  }
+
+  const isIndia = store.currencySymbol === "₹";
+  const numFmt = new Intl.NumberFormat(isIndia ? "en-IN" : "en-US");
+
+  return {
+    sessions: numFmt.format(sessions),
+    sessionsRaw: sessions,
+    orders: numFmt.format(orders),
+    ordersRaw: orders,
+    sales: `${store.currencySymbol} ${numFmt.format(salesRaw)}`,
+    salesRaw: salesRaw,
+    conversionRate: store.conversionRate,
+    growthSessions: store.growthSessions,
+    periodLabel: targetDays === 1 ? "Today" : `Last ${targetDays} days`
+  };
+}
+
 function applyStoreData() {
   const store = STORES_DATA[currentStoreId] || STORES_DATA[2];
   
@@ -643,36 +701,59 @@ function applyStoreData() {
     navOrdersBadge.textContent = store.pendingOrdersCount;
   }
 
-  // 3. Home Metrics
-  const homeDateBanner = document.getElementById("home-date-banner");
-  if (homeDateBanner) {
-    homeDateBanner.textContent = `${store.period} · All channels`;
+  // 3. Home Metrics with dynamic period support
+  const metrics = getStoreMetricsForPeriod(store, currentPeriod);
+
+  const homeDateBannerText = document.getElementById("home-date-banner-text");
+  if (homeDateBannerText) {
+    homeDateBannerText.textContent = `${metrics.periodLabel} · All channels`;
+  } else {
+    const homeDateBanner = document.getElementById("home-date-banner");
+    if (homeDateBanner) homeDateBanner.textContent = `${metrics.periodLabel} · All channels`;
   }
 
   const homeSessions = document.getElementById("home-sessions");
   if (homeSessions) {
-    homeSessions.textContent = store.sessions;
+    homeSessions.textContent = metrics.sessions;
   }
 
   const homeSessionsGrowth = document.getElementById("home-sessions-growth");
   if (homeSessionsGrowth) {
-    homeSessionsGrowth.textContent = store.growthSessions;
+    homeSessionsGrowth.textContent = metrics.growthSessions;
   }
 
   const homeSales = document.getElementById("home-sales");
   if (homeSales) {
-    homeSales.textContent = store.totalSales;
+    homeSales.textContent = metrics.sales;
   }
 
   const homeOrders = document.getElementById("home-orders");
   if (homeOrders) {
-    homeOrders.textContent = store.orderCount;
+    homeOrders.textContent = metrics.orders;
   }
 
   const homeConvRate = document.getElementById("home-conv-rate");
   if (homeConvRate) {
-    homeConvRate.textContent = store.conversionRate;
+    homeConvRate.textContent = metrics.conversionRate;
   }
+
+  // Update checkmarks in date menu
+  document.querySelectorAll(".hm-date-opt").forEach(btn => {
+    const isSelected = btn.dataset.period === currentPeriod;
+    btn.classList.toggle("bg-gray-100", isSelected);
+    btn.classList.toggle("font-semibold", isSelected);
+    let check = btn.querySelector(".date-check-icon");
+    if (isSelected) {
+      if (!check) {
+        check = document.createElement("span");
+        check.className = "date-check-icon text-[#008060] font-bold text-xs";
+        check.textContent = "✓";
+        btn.appendChild(check);
+      }
+    } else {
+      if (check) check.remove();
+    }
+  });
 
   // 4. Action Pills
   const fulfillPill = document.getElementById("home-fulfill-pill");
@@ -726,6 +807,11 @@ function applyStoreData() {
 
 function switchStore(storeId) {
   currentStoreId = storeId;
+  const store = STORES_DATA[storeId];
+  if (store) {
+    currentPeriod = store.period.includes("30") ? "30days" : (store.period.includes("60") ? "60days" : "90days");
+    localStorage.setItem("shopify_selected_period", currentPeriod);
+  }
   closeStoreSwitcher();
   applyStoreData();
   renderStoreSwitcherList();
@@ -836,6 +922,39 @@ function toggleStoreSwitcher() {
 }
 
 function setupEventListeners() {
+  // Date picker dropdown toggle & selection
+  const homeDateBanner = document.getElementById("home-date-banner");
+  const homeDateMenu = document.getElementById("home-date-menu");
+  const homeDateChevron = document.getElementById("home-date-chevron");
+
+  if (homeDateBanner && homeDateMenu) {
+    homeDateBanner.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isHidden = homeDateMenu.classList.contains("hidden");
+      homeDateMenu.classList.toggle("hidden", !isHidden);
+      if (homeDateChevron) {
+        homeDateChevron.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+      }
+    });
+
+    document.querySelectorAll(".hm-date-opt").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentPeriod = btn.dataset.period;
+        localStorage.setItem("shopify_selected_period", currentPeriod);
+        homeDateMenu.classList.add("hidden");
+        if (homeDateChevron) homeDateChevron.style.transform = "rotate(0deg)";
+        applyStoreData();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!homeDateMenu.contains(e.target) && !homeDateBanner.contains(e.target)) {
+        homeDateMenu.classList.add("hidden");
+        if (homeDateChevron) homeDateChevron.style.transform = "rotate(0deg)";
+      }
+    });
+  }
   elements.navHome.addEventListener("click", (e) => {
     e.preventDefault();
     switchView("home");
@@ -979,17 +1098,17 @@ function scaleSeries(shape, total, integer) {
   });
 }
 
-// Series for a store: hand-entered data when available, otherwise derived from its totals.
+// Series for a store: scaled dynamically based on store and period metrics
 function getStoreCharts(store) {
-  if (store.charts) return store.charts;
-  if (store._generatedCharts) return store._generatedCharts;
-  const sessionsTotal = parseNum(store.sessions);
-  const ordersTotal = store.totalOrders || parseNum(store.orderCount);
+  const metrics = typeof getStoreMetricsForPeriod === "function" ? getStoreMetricsForPeriod(store, currentPeriod) : null;
+  const sessionsTotal = metrics ? metrics.sessionsRaw : parseNum(store.sessions);
+  const ordersTotal = metrics ? metrics.ordersRaw : (store.totalOrders || parseNum(store.orderCount));
+  const salesTotal = metrics ? metrics.salesRaw : (store.totalSalesRaw || 0);
   const conv = parseNum(store.conversionRate);
   const salesShape = SHAPE.orders.current.map((v, i) => v + (i % 5 === 0 && v ? 0.4 : 0));
   const cur = {
     sessions: scaleSeries(SHAPE.sessions.current, sessionsTotal, true),
-    sales: scaleSeries(salesShape, store.totalSalesRaw || 0, false),
+    sales: scaleSeries(salesShape, salesTotal, false),
     orders: scaleSeries(SHAPE.orders.current, ordersTotal, true),
     conversion: SHAPE.sessions.current.map(v => (v ? Math.round(conv * 100) / 100 : 0))
   };
@@ -1001,7 +1120,6 @@ function getStoreCharts(store) {
       previous: cur[key].map(v => Math.round(v * prevFactor * 100) / 100)
     };
   });
-  store._generatedCharts = charts;
   return charts;
 }
 
