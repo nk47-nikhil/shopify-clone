@@ -639,12 +639,12 @@ function getStoreMetricsForPeriod(store, period) {
   else if (store.period.includes("60")) baseDays = 60;
   else if (store.period.includes("90")) baseDays = 90;
 
-  let targetDays = 90;
+  let targetDays = baseDays;
   if (period === "today") targetDays = 1;
-  else if (period === "7days") targetDays = 7;
-  else if (period === "30days") targetDays = 30;
-  else if (period === "60days") targetDays = 60;
-  else if (period === "90days") targetDays = 90;
+  else if (period === "7days" || (typeof period === "string" && period.includes("7"))) targetDays = 7;
+  else if (period === "30days" || (typeof period === "string" && period.includes("30"))) targetDays = 30;
+  else if (period === "60days" || (typeof period === "string" && period.includes("60"))) targetDays = 60;
+  else if (period === "90days" || (typeof period === "string" && period.includes("90"))) targetDays = 90;
 
   const ratio = targetDays / baseDays;
 
@@ -684,6 +684,12 @@ function applyStoreData() {
   
   localStorage.setItem("shopify_selected_store", store.id);
 
+  const isIndia = store.currencySymbol === "₹";
+  const numFmt = new Intl.NumberFormat(isIndia ? "en-IN" : "en-US");
+
+  // Dynamic metrics based on current selected period (default: store base period)
+  const metrics = getStoreMetricsForPeriod(store, currentPeriod);
+
   // 1. Sidebar Bottom Profile
   const storeAvatar = document.getElementById("current-store-avatar");
   const storeName = document.getElementById("current-store-name");
@@ -695,15 +701,13 @@ function applyStoreData() {
     storeName.textContent = store.name;
   }
 
-  // 2. Orders Nav Badge
+  // 2. Orders Nav Badge (shows full order count in thousands matching store volume)
   const navOrdersBadge = document.getElementById("nav-orders-badge");
   if (navOrdersBadge) {
-    navOrdersBadge.textContent = store.pendingOrdersCount;
+    navOrdersBadge.textContent = metrics.orders;
   }
 
   // 3. Home Metrics with dynamic period support
-  const metrics = getStoreMetricsForPeriod(store, currentPeriod);
-
   const homeDateBannerText = document.getElementById("home-date-banner-text");
   if (homeDateBannerText) {
     homeDateBannerText.textContent = `${metrics.periodLabel} · All channels`;
@@ -755,46 +759,55 @@ function applyStoreData() {
     }
   });
 
-  // 4. Action Pills
+  // 4. Action Pills (proportional to store orders volume in thousands)
   const fulfillPill = document.getElementById("home-fulfill-pill");
   if (fulfillPill) {
-    fulfillPill.textContent = store.pendingOrdersCount;
+    const unfulfilledCount = Math.round(metrics.ordersRaw * 0.15) || 12;
+    fulfillPill.textContent = numFmt.format(unfulfilledCount);
   }
 
   const capturePill = document.getElementById("home-capture-pill");
   if (capturePill) {
-    capturePill.textContent = store.pendingOrdersCount;
+    const captureCount = Math.round(metrics.ordersRaw * 0.12) || 9;
+    capturePill.textContent = numFmt.format(captureCount);
   }
 
-  // 5. Orders Page Today Summary Cards
+  // 5. Orders Page Summary KPI Cards (shows full order figures in thousands)
+  const ordersPeriodLabel = document.getElementById("orders-period-label") || document.querySelector(".op-today span");
+  if (ordersPeriodLabel) {
+    ordersPeriodLabel.textContent = metrics.periodLabel || "Total";
+  }
+
   const ordersCountToday = document.getElementById("orders-count-today");
   if (ordersCountToday) {
-    ordersCountToday.textContent = store.todayOrders;
+    ordersCountToday.textContent = metrics.orders;
   }
 
   const ordersItemsToday = document.getElementById("orders-items-today");
   if (ordersItemsToday) {
-    ordersItemsToday.textContent = store.todayItems;
+    ordersItemsToday.textContent = metrics.orders;
   }
 
   const ordersReversalsToday = document.getElementById("orders-reversals-today");
   if (ordersReversalsToday) {
-    ordersReversalsToday.textContent = store.todaySalesReversals;
+    ordersReversalsToday.textContent = `${store.currencySymbol} 0`;
   }
 
   const ordersFulfilledToday = document.getElementById("orders-fulfilled-today");
   if (ordersFulfilledToday) {
-    ordersFulfilledToday.textContent = store.todayFulfilled;
+    const fulfilledNum = Math.round(metrics.ordersRaw * 0.85);
+    ordersFulfilledToday.textContent = numFmt.format(fulfilledNum);
   }
 
   const ordersDeliveredToday = document.getElementById("orders-delivered-today");
   if (ordersDeliveredToday) {
-    ordersDeliveredToday.textContent = store.todayDelivered || 0;
+    const deliveredNum = Math.round(metrics.ordersRaw * 0.81);
+    ordersDeliveredToday.textContent = numFmt.format(deliveredNum);
   }
 
   const ordersPaginationLabel = document.getElementById("orders-pagination-label");
   if (ordersPaginationLabel) {
-    ordersPaginationLabel.textContent = `1-50 of ${store.orderCount || store.totalOrders}`;
+    ordersPaginationLabel.textContent = `1-50 of ${metrics.orders}`;
   }
 
   // Re-render orders table with store-specific orders
@@ -964,6 +977,17 @@ function setupEventListeners() {
     e.preventDefault();
     switchView("orders");
   });
+
+  const ordersPeriodBtn = document.getElementById("orders-period-btn");
+  if (ordersPeriodBtn) {
+    ordersPeriodBtn.addEventListener("click", () => {
+      const store = STORES_DATA[currentStoreId] || STORES_DATA[2];
+      const basePeriodKey = store.period.includes("30") ? "30days" : (store.period.includes("60") ? "60days" : "90days");
+      currentPeriod = (currentPeriod === "today") ? basePeriodKey : "today";
+      localStorage.setItem("shopify_selected_period", currentPeriod);
+      applyStoreData();
+    });
+  }
 
   const profileBtn = document.getElementById("store-profile-btn");
   if (profileBtn) {
