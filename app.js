@@ -36,9 +36,9 @@ const STORES_DATA = {
       "Sumit Roy", "Tarun Malhotra", "Vishal Dubey", "Sachin Yadav", "Gaurav Soni"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886592", created: "Nov 11 at 6:28 pm", customer: "rohan.sharma92@gmail.com", region: "India", status: "Not recovered", total: "₹ 499.00" },
-      { id: "#41797245731008", created: "Oct 31 at 2:18 am", customer: "priya.patel@yahoo.co.in", region: "India", status: "Not recovered", total: "₹ 499.00" },
-      { id: "#41797242192064", created: "Oct 31 at 2:18 am", customer: "ananya.gupta@outlook.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
+      { id: "#41948726886592", created: "Nov 30 at 6:28 pm", customer: "rohan.sharma92@gmail.com", region: "India", status: "Not recovered", total: "₹ 499.00" },
+      { id: "#41797245731008", created: "Nov 29 at 2:18 am", customer: "priya.patel@yahoo.co.in", region: "India", status: "Not recovered", total: "₹ 499.00" },
+      { id: "#41797242192064", created: "Nov 28 at 2:18 am", customer: "ananya.gupta@outlook.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
     ]
   },
   2: {
@@ -77,8 +77,8 @@ const STORES_DATA = {
       "Pankaj Tripathi", "Ayushmann Khurrana", "Manoj Bajpayee", "Rajkummar Rao", "Vicky Kaushal"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886595", created: "Nov 12 at 4:18 pm", customer: "rajesh.pillai@gmail.com", region: "India", status: "Not recovered", total: "₹ 599.00" },
-      { id: "#41797245731012", created: "Nov 02 at 11:20 am", customer: "nikhil.trivedi@outlook.com", region: "India", status: "Not recovered", total: "₹ 599.00" }
+      { id: "#41948726886595", created: "Nov 30 at 4:18 pm", customer: "rajesh.pillai@gmail.com", region: "India", status: "Not recovered", total: "₹ 599.00" },
+      { id: "#41797245731012", created: "Nov 29 at 11:20 am", customer: "nikhil.trivedi@outlook.com", region: "India", status: "Not recovered", total: "₹ 599.00" }
     ]
   },
   3: {
@@ -116,7 +116,7 @@ const STORES_DATA = {
       "Ajay Devgn", "Devendra Fadnavis", "Anupam Kher", "Shreyas Iyer", "Ravindra Jadeja"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886598", created: "Nov 14 at 2:05 pm", customer: "naveen.k@gmail.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
+      { id: "#41948726886598", created: "Nov 30 at 2:05 pm", customer: "naveen.k@gmail.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
     ]
   },
   4: {
@@ -154,7 +154,7 @@ const STORES_DATA = {
       "Rishabh Pant", "Jasprit Bumrah", "Mohammed Shami", "Suryakumar Yadav", "Axar Patel"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886602", created: "Nov 08 at 7:15 pm", customer: "divya.p@yahoo.com", region: "India", status: "Not recovered", total: "₹ 549.00" }
+      { id: "#41948726886602", created: "Nov 30 at 7:15 pm", customer: "divya.p@yahoo.com", region: "India", status: "Not recovered", total: "₹ 549.00" }
     ]
   },
   5: {
@@ -192,7 +192,7 @@ const STORES_DATA = {
       "Umesh Yadav", "Wriddhiman Saha", "Dinesh Karthik", "Robin Uthappa", "Murali Vijay"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886606", created: "Nov 15 at 10:45 am", customer: "akash.bhatia@gmail.com", region: "India", status: "Not recovered", total: "₹ 549.00" }
+      { id: "#41948726886606", created: "Nov 30 at 10:45 am", customer: "akash.bhatia@gmail.com", region: "India", status: "Not recovered", total: "₹ 549.00" }
     ]
   },
   6: {
@@ -230,7 +230,7 @@ const STORES_DATA = {
       "Alia Bhatt", "Deepika Padukone", "Anushka Sharma", "Katrina Kaif", "Priyanka Chopra"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886610", created: "Nov 10 at 8:30 pm", customer: "rohan.roy@gmail.com", region: "India", status: "Not recovered", total: "₹ 449.00" }
+      { id: "#41948726886610", created: "Nov 30 at 8:30 pm", customer: "rohan.roy@gmail.com", region: "India", status: "Not recovered", total: "₹ 449.00" }
     ]
   },
   7: {
@@ -268,7 +268,7 @@ const STORES_DATA = {
       "Arjun Kapoor", "Sidharth Malhotra", "Vicky Kaushal", "Ayushmann Khurrana", "Rajkummar Rao"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886614", created: "Nov 13 at 1:12 pm", customer: "ananya.m@outlook.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
+      { id: "#41948726886614", created: "Nov 30 at 1:12 pm", customer: "ananya.m@outlook.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
     ]
   },
   8: {
@@ -308,9 +308,9 @@ const STORES_DATA = {
       "Mohammad Abkar", "Askar Al-Qasim", "Imran Ali", "Aslam Farooqui", "Zubair Al-Ansari"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886592", created: "Nov 11 at 6:28 pm", customer: "m.javedzamin@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" },
-      { id: "#41797245731008", created: "Oct 31 at 2:18 am", customer: "tariq.mansoor@emirates.net.ae", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" },
-      { id: "#41797242192064", created: "Oct 31 at 2:18 am", customer: "fatima.alzahra@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" }
+      { id: "#41948726886592", created: "Nov 30 at 6:28 pm", customer: "m.javedzamin@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" },
+      { id: "#41797245731008", created: "Nov 29 at 2:18 am", customer: "tariq.mansoor@emirates.net.ae", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" },
+      { id: "#41797242192064", created: "Nov 28 at 2:18 am", customer: "fatima.alzahra@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" }
     ]
   },
   9: {
@@ -349,8 +349,8 @@ const STORES_DATA = {
       "Said Mohyy", "Abdulraheem -", "Shamas Al-Din", "Shafi Al-Dawsari", "Mohammed Al-Otaibi"
     ],
     abandonedCheckouts: [
-      { id: "#41948726886620", created: "Nov 09 at 5:40 pm", customer: "omar.farooq@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 78.00" },
-      { id: "#41797245731030", created: "Nov 01 at 8:22 am", customer: "layla.qasim@yahoo.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 78.00" }
+      { id: "#41948726886620", created: "Nov 30 at 5:40 pm", customer: "omar.farooq@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 78.00" },
+      { id: "#41797245731030", created: "Nov 29 at 8:22 am", customer: "layla.qasim@yahoo.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 78.00" }
     ]
   }
 };
@@ -458,18 +458,18 @@ function generateOrdersForStore(store) {
     "5:20 am", "4:29 am", "3:15 am", "2:04 am", "1:45 am", "12:55 am"
   ];
   
-  const todayCount = Math.min(store.todayOrders || 15, 25);
+  const todayCount = Math.min(store.todayOrders || 18, 22);
   const orderDatesList = [];
   for (let t = 0; t < todayCount; t++) {
-    orderDatesList.push(`Today at ${times[t % times.length]}`);
+    orderDatesList.push(`Nov 30 at ${times[t % times.length]}`);
   }
   for (let t = 0; t < 12; t++) {
-    orderDatesList.push(`Yesterday at ${times[t % times.length]}`);
+    orderDatesList.push(`Nov 29 at ${times[(t * 2 + 1) % times.length]}`);
   }
   const pastDays = ["Nov 28", "Nov 27", "Nov 26", "Nov 25", "Nov 24", "Nov 23", "Nov 22", "Nov 21", "Nov 20", "Nov 19", "Nov 18", "Nov 17", "Nov 16", "Nov 15"];
   for (let d of pastDays) {
     for (let t = 0; t < 2; t++) {
-      orderDatesList.push(`${d} at ${times[(t * 5) % times.length]}`);
+      orderDatesList.push(`${d} at ${times[(t * 5 + 3) % times.length]}`);
     }
   }
 
@@ -775,7 +775,7 @@ function applyStoreData() {
   // 5. Orders Page Summary KPI Cards (shows full order figures in thousands)
   const ordersPeriodLabel = document.getElementById("orders-period-label") || document.querySelector(".op-today span");
   if (ordersPeriodLabel) {
-    ordersPeriodLabel.textContent = metrics.periodLabel || "Total";
+    ordersPeriodLabel.textContent = "Nov 30";
   }
 
   const ordersCountToday = document.getElementById("orders-count-today");
@@ -1236,11 +1236,16 @@ function rangeLabel(start, end) {
 }
 
 function chartDates() {
-  const end = new Date();
+  const end = new Date(2026, 10, 30);
   end.setHours(0, 0, 0, 0);
-  const start = new Date(end); start.setDate(end.getDate() - (CHART.days - 1));
+  let days = 90;
+  if (currentPeriod === "30days") days = 30;
+  else if (currentPeriod === "60days") days = 60;
+  else if (currentPeriod === "7days") days = 7;
+  else if (currentPeriod === "today") days = 1;
+  const start = new Date(end); start.setDate(end.getDate() - (days - 1));
   const prevEnd = new Date(start); prevEnd.setDate(start.getDate() - 1);
-  const prevStart = new Date(start); prevStart.setDate(start.getDate() - CHART.days);
+  const prevStart = new Date(start); prevStart.setDate(start.getDate() - days);
   return { start, end, prevStart, prevEnd };
 }
 
