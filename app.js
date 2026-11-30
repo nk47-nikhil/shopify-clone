@@ -29,9 +29,16 @@ const STORES_DATA = {
     startOrderNum: 1086,
     channelName: "Releasit COD Form",
     customerPool: [
-      "Anoop Hameed", "Nadia -", "Jamal -", "Jirata -", "Jahangeerkhan -",
-      "Ahmed -", "Sameer -", "Hassan -", "Jawad Hassan", "Selva Kumar Kalidasan",
-      "Mohammad Abkar", "Askar -", "Imran Ali", "Aslam Farooqui", "Rashid Al-Nuaimi"
+      "Aarav Patel", "Priya Sharma", "Rohan Verma", "Sneha Iyer", "Aditya Nair",
+      "Ananya Gupta", "Vikram Singh", "Deepak Joshi", "Pooja Mishra", "Rahul Mehta",
+      "Kavita Reddy", "Amit Saxena", "Kunal Tiwari", "Sanjay Chauhan", "Divya Agarwal",
+      "Naveen Kumar", "Mohit Agarwal", "Vikas Rathore", "Mayank Sen", "Harsh Vardhan",
+      "Sumit Roy", "Tarun Malhotra", "Vishal Dubey", "Sachin Yadav", "Gaurav Soni"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886592", created: "Nov 11 at 6:28 pm", customer: "rohan.sharma92@gmail.com", region: "India", status: "Not recovered", total: "₹ 499.00" },
+      { id: "#41797245731008", created: "Oct 31 at 2:18 am", customer: "priya.patel@yahoo.co.in", region: "India", status: "Not recovered", total: "₹ 499.00" },
+      { id: "#41797242192064", created: "Oct 31 at 2:18 am", customer: "ananya.gupta@outlook.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
     ]
   },
   2: {
@@ -63,9 +70,15 @@ const STORES_DATA = {
     startOrderNum: 3847,
     channelName: "Online Store",
     customerPool: [
-      "Aarav Patel", "Rohan Sharma", "Priya Singh", "Ananya Gupta", "Vikram Verma",
-      "Rahul Mehta", "Sneha Joshi", "Aditya Jain", "Deepak Rao", "Pooja Mishra",
-      "Kavita Nair", "Amit Saxena", "Kunal Tiwari", "Sanjay Chauhan", "Divya Agarwal"
+      "Rajesh Pillai", "Sunil Deshmukh", "Nikhil Trivedi", "Alok Pandey", "Prashant Bhatt",
+      "Manish Rawat", "Bhupesh Goswami", "Dinesh Kulkarni", "Neha Kapoor", "Siddharth Rao",
+      "Ritu Sen", "Arun Varma", "Swati Kulkarni", "Gautam Gambhir", "Karan Johar",
+      "Varun Dhawan", "Kiara Advani", "Kartik Aaryan", "Akash Bhatia", "Abhinav Shukla",
+      "Pankaj Tripathi", "Ayushmann Khurrana", "Manoj Bajpayee", "Rajkummar Rao", "Vicky Kaushal"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886595", created: "Nov 12 at 4:18 pm", customer: "rajesh.pillai@gmail.com", region: "India", status: "Not recovered", total: "₹ 599.00" },
+      { id: "#41797245731012", created: "Nov 02 at 11:20 am", customer: "nikhil.trivedi@outlook.com", region: "India", status: "Not recovered", total: "₹ 599.00" }
     ]
   },
   3: {
@@ -98,7 +111,12 @@ const STORES_DATA = {
     channelName: "Dropdash COD Form",
     customerPool: [
       "Naveen Kumar", "Mohit Agarwal", "Sanjay Sharma", "Vikas Rathore", "Kunal Tiwari",
-      "Mayank Sen", "Harsh Vardhan", "Sumit Roy", "Tarun Malhotra", "Vishal Dubey"
+      "Mayank Sen", "Harsh Vardhan", "Sumit Roy", "Tarun Malhotra", "Vishal Dubey",
+      "Rohit Deshmukh", "Aman Verma", "Suresh Raina", "Ashwin Kumar", "Karthik Raja",
+      "Ajay Devgn", "Devendra Fadnavis", "Anupam Kher", "Shreyas Iyer", "Ravindra Jadeja"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886598", created: "Nov 14 at 2:05 pm", customer: "naveen.k@gmail.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
     ]
   },
   4: {
@@ -131,7 +149,12 @@ const STORES_DATA = {
     channelName: "Releasit COD Form",
     customerPool: [
       "Divya Prakash", "Swati Reddy", "Simran Kaur", "Tarun Malhotra", "Kartik Chauhan",
-      "Vishal Dubey", "Sachin Yadav", "Gaurav Soni", "Abhishek Tiwari", "Manish Rawat"
+      "Vishal Dubey", "Sachin Yadav", "Gaurav Soni", "Abhishek Tiwari", "Manish Rawat",
+      "Chetan Bhagat", "Anil Kumble", "Harbhajan Singh", "Hardik Pandya", "KL Rahul",
+      "Rishabh Pant", "Jasprit Bumrah", "Mohammed Shami", "Suryakumar Yadav", "Axar Patel"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886602", created: "Nov 08 at 7:15 pm", customer: "divya.p@yahoo.com", region: "India", status: "Not recovered", total: "₹ 549.00" }
     ]
   },
   5: {
@@ -164,7 +187,12 @@ const STORES_DATA = {
     channelName: "Releasit COD Form",
     customerPool: [
       "Akash Bhatia", "Abhinav Shukla", "Rajesh Pillai", "Sunil Deshmukh", "Nikhil Trivedi",
-      "Alok Pandey", "Prashant Bhatt", "Manish Rawat", "Bhupesh Goswami", "Dinesh Kulkarni"
+      "Alok Pandey", "Prashant Bhatt", "Manish Rawat", "Bhupesh Goswami", "Dinesh Kulkarni",
+      "Deepak Chahar", "Shardul Thakur", "Yuzvendra Chahal", "Kuldeep Yadav", "Ishant Sharma",
+      "Umesh Yadav", "Wriddhiman Saha", "Dinesh Karthik", "Robin Uthappa", "Murali Vijay"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886606", created: "Nov 15 at 10:45 am", customer: "akash.bhatia@gmail.com", region: "India", status: "Not recovered", total: "₹ 549.00" }
     ]
   },
   6: {
@@ -196,8 +224,13 @@ const STORES_DATA = {
     startOrderNum: 653,
     channelName: "Online Store",
     customerPool: [
-      "Test User Alpha", "Beta Customer", "Gamma Buyer", "Delta Client", "Epsilon Shopper",
-      "Rohan Roy", "Kavita Singh", "Amit Kumar", "Neha Sharma", "Vipin Joshi"
+      "Rohan Roy", "Kavita Singh", "Amit Kumar", "Neha Sharma", "Vipin Joshi",
+      "Pooja Hegde", "Siddharth Sen", "Ananya Mishra", "Varun Dhawan", "Kiara Advani",
+      "Aditi Rao Hydari", "Taapsee Pannu", "Bhumi Pednekar", "Kriti Sanon", "Shraddha Kapoor",
+      "Alia Bhatt", "Deepika Padukone", "Anushka Sharma", "Katrina Kaif", "Priyanka Chopra"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886610", created: "Nov 10 at 8:30 pm", customer: "rohan.roy@gmail.com", region: "India", status: "Not recovered", total: "₹ 449.00" }
     ]
   },
   7: {
@@ -230,7 +263,12 @@ const STORES_DATA = {
     channelName: "Releasit COD Form",
     customerPool: [
       "Ananya Mishra", "Gautam Gambhir", "Siddharth Sen", "Pooja Hegde", "Varun Dhawan",
-      "Karan Johar", "Aditya Roy", "Tara Sutaria", "Kiara Advani", "Kartik Aaryan"
+      "Karan Johar", "Aditya Roy", "Tara Sutaria", "Kiara Advani", "Kartik Aaryan",
+      "Ranbir Kapoor", "Ranveer Singh", "Shahid Kapoor", "Hrithik Roshan", "Tiger Shroff",
+      "Arjun Kapoor", "Sidharth Malhotra", "Vicky Kaushal", "Ayushmann Khurrana", "Rajkummar Rao"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886614", created: "Nov 13 at 1:12 pm", customer: "ananya.m@outlook.com", region: "India", status: "Not recovered", total: "₹ 499.00" }
     ]
   },
   8: {
@@ -262,9 +300,17 @@ const STORES_DATA = {
     startOrderNum: 7592,
     channelName: "Releasit COD Form",
     customerPool: [
-      "Anoop Hameed", "Nadia -", "Jamal -", "Jirata -", "Jahangeerkhan -",
-      "Ahmed -", "Sameer -", "Hassan -", "Jawad Hassan", "Selva Kumar Kalidasan",
-      "Mohammad Abkar", "Askar -", "Imran Ali", "Aslam Farooqui", "Rashid Al-Nuaimi"
+      "Mohammed Al-Maktoum", "Fatima Al-Zahra", "Ahmed Al-Mansoor", "Rashid Al-Nuaimi", "Omar Farooq",
+      "Zaid Bin-Khalid", "Layla Qasim", "Hamza Al-Sayed", "Sultan Al-Ghamdi", "Majid Al-Hassan",
+      "Yasser Gaber", "Abdullah Al-Falasi", "Khalid Al-Marzouqi", "Saud Al-Shehhi", "Mariam Al-Kaabi",
+      "Mustafa Al-Balooshi", "Ibrahim Al-Zaabi", "Nasser Al-Ketbi", "Bilal Al-Ali", "Waleed Al-Mazrouei",
+      "Anoop Hameed", "Nadia Al-Hashimi", "Jamal Al-Ghurair", "Jahangeerkhan -", "Jawad Hassan",
+      "Mohammad Abkar", "Askar Al-Qasim", "Imran Ali", "Aslam Farooqui", "Zubair Al-Ansari"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886592", created: "Nov 11 at 6:28 pm", customer: "m.javedzamin@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" },
+      { id: "#41797245731008", created: "Oct 31 at 2:18 am", customer: "tariq.mansoor@emirates.net.ae", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" },
+      { id: "#41797242192064", created: "Oct 31 at 2:18 am", customer: "fatima.alzahra@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 95.00" }
     ]
   },
   9: {
@@ -296,8 +342,15 @@ const STORES_DATA = {
     startOrderNum: 2647,
     channelName: "Online Store",
     customerPool: [
-      "Tariq Al-Mansoor", "Fatima Al-Zahra", "Omar Farooq", "Zaid Bin-Khalid", "Layla Qasim",
-      "Hamza Al-Sayed", "Rashid Al-Nuaimi", "Sultan Al-Ghamdi", "Majid Al-Hassan", "Yasser Gaber"
+      "Tariq Al-Mansoor", "Fatima Al-Hashimi", "Omar Farooq", "Zaid Bin-Khalid", "Layla Qasim",
+      "Hamza Al-Sayed", "Rashid Al-Nuaimi", "Sultan Al-Ghamdi", "Majid Al-Hassan", "Yasser Gaber",
+      "Salim Al-Busaidi", "Noura Al-Suwaidi", "Hazza Al-Nahyan", "Sheikha Al-Qasimi", "Bader Al-Mutawa",
+      "Fahad Al-Kuwari", "Hessa Al-Sabah", "Mubarak Al-Thani", "Zuhair Al-Husseini", "Khadija Al-Majid",
+      "Said Mohyy", "Abdulraheem -", "Shamas Al-Din", "Shafi Al-Dawsari", "Mohammed Al-Otaibi"
+    ],
+    abandonedCheckouts: [
+      { id: "#41948726886620", created: "Nov 09 at 5:40 pm", customer: "omar.farooq@gmail.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 78.00" },
+      { id: "#41797245731030", created: "Nov 01 at 8:22 am", customer: "layla.qasim@yahoo.com", region: "United Arab Emirates", status: "Not recovered", total: "AED 78.00" }
     ]
   }
 };
