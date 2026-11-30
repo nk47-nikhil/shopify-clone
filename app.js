@@ -362,6 +362,8 @@ let currentOrderTab = "all";
 let orderSearchQuery = "";
 let selectedOrderIds = new Set();
 let storeSwitcherOpen = false;
+let currentOrdersPage = 1;
+const ORDERS_PAGE_SIZE = 50;
 
 // DOM Elements
 const elements = {
@@ -394,6 +396,8 @@ const elements = {
   ordersReversalsToday: document.getElementById("orders-reversals-today"),
   ordersFulfilledToday: document.getElementById("orders-fulfilled-today"),
   ordersPaginationLabel: document.getElementById("orders-pagination-label"),
+  ordersPrevPage: document.getElementById("orders-prev-page"),
+  ordersNextPage: document.getElementById("orders-next-page"),
   ordersSearchInput: document.getElementById("orders-search-input")
 };
 
@@ -451,46 +455,60 @@ function generateOrdersForStore(store) {
   const custPool = store.customerPool || ["Customer A", "Customer B"];
 
   const times = [
-    "7:45 pm", "6:22 pm", "5:50 pm", "5:12 pm", "4:35 pm", "4:02 pm",
-    "3:41 pm", "3:15 pm", "2:48 pm", "2:20 pm", "1:55 pm", "1:27 pm",
-    "12:50 pm", "12:17 pm", "11:42 am", "11:05 am", "10:30 am", "10:02 am",
-    "9:45 am", "9:18 am", "8:50 am", "8:15 am", "7:30 am", "6:52 am",
-    "5:20 am", "4:29 am", "3:15 am", "2:04 am", "1:45 am", "12:55 am"
+    "11:42 pm", "10:55 pm", "10:18 pm", "9:45 pm", "9:12 pm", "8:50 pm", 
+    "8:15 pm", "7:45 pm", "7:10 pm", "6:22 pm", "5:50 pm", "5:12 pm", 
+    "4:35 pm", "4:02 pm", "3:41 pm", "3:15 pm", "2:48 pm", "2:20 pm", 
+    "1:55 pm", "1:27 pm", "12:50 pm", "12:17 pm", "11:42 am", "11:05 am", 
+    "10:30 am", "10:02 am", "9:45 am", "9:18 am", "8:50 am", "8:15 am", 
+    "7:30 am", "6:52 am", "5:20 am", "4:29 am", "3:15 am", "2:04 am"
   ];
   
-  const todayCount = Math.min(store.todayOrders || 18, 22);
   const orderDatesList = [];
-  for (let t = 0; t < todayCount; t++) {
+  // Nov 30: 25 orders
+  for (let t = 0; t < 25; t++) {
     orderDatesList.push(`Nov 30 at ${times[t % times.length]}`);
   }
-  for (let t = 0; t < 12; t++) {
+  // Nov 29: 25 orders
+  for (let t = 0; t < 25; t++) {
     orderDatesList.push(`Nov 29 at ${times[(t * 2 + 1) % times.length]}`);
   }
-  const pastDays = ["Nov 28", "Nov 27", "Nov 26", "Nov 25", "Nov 24", "Nov 23", "Nov 22", "Nov 21", "Nov 20", "Nov 19", "Nov 18", "Nov 17", "Nov 16", "Nov 15"];
-  for (let d of pastDays) {
-    for (let t = 0; t < 2; t++) {
-      orderDatesList.push(`${d} at ${times[(t * 5 + 3) % times.length]}`);
-    }
+  // Nov 28: 20 orders
+  for (let t = 0; t < 20; t++) {
+    orderDatesList.push(`Nov 28 at ${times[(t * 3 + 2) % times.length]}`);
+  }
+  // Nov 27: 20 orders
+  for (let t = 0; t < 20; t++) {
+    orderDatesList.push(`Nov 27 at ${times[(t * 2 + 4) % times.length]}`);
+  }
+  // Nov 26: 15 orders
+  for (let t = 0; t < 15; t++) {
+    orderDatesList.push(`Nov 26 at ${times[(t * 3 + 1) % times.length]}`);
+  }
+  // Nov 25: 15 orders
+  for (let t = 0; t < 15; t++) {
+    orderDatesList.push(`Nov 25 at ${times[(t * 4 + 3) % times.length]}`);
+  }
+  // Nov 24: 15 orders
+  for (let t = 0; t < 15; t++) {
+    orderDatesList.push(`Nov 24 at ${times[(t * 2 + 5) % times.length]}`);
+  }
+  // Nov 23: 15 orders
+  for (let t = 0; t < 15; t++) {
+    orderDatesList.push(`Nov 23 at ${times[(t * 3 + 7) % times.length]}`);
   }
 
-  for (let i = 0; i < 50; i++) {
+  // Voided indices for realistic cancelled/refunded checkouts pattern (matching authentic Shopify)
+  const voidedIndices = new Set([
+    3, 6, 7, 8, 9, 15, 22, 38, 44,
+    53, 56, 58, 67, 74, 82, 89, 95,
+    104, 109, 115, 123, 131, 138, 145
+  ]);
+
+  // Generate 150 orders (3 full pages of 50 orders each)
+  for (let i = 0; i < 150; i++) {
     const orderNum = startOrderNum - i;
     const customer = custPool[i % custPool.length];
-    
-    let paymentStatus = "Payment pending";
-    let fulfillmentStatus = "Unfulfilled";
-    let isVoided = false;
-    let itemsCount = "1 item";
-    let orderTotal = `${store.currencySymbol} ${price}.00`;
-
-    // Realistic voided rows matching screenshot pattern
-    if (i === 3 || i === 6 || i === 7 || i === 8 || i === 9 || i === 15 || i === 22) {
-      paymentStatus = "Voided";
-      fulfillmentStatus = "Fulfillment not required";
-      itemsCount = "0 items";
-      orderTotal = `${store.currencySymbol} 0.00`;
-      isVoided = true;
-    }
+    const isVoided = voidedIndices.has(i);
 
     orders.push({
       id: orderNum,
@@ -498,11 +516,11 @@ function generateOrdersForStore(store) {
       date: orderDatesList[i % orderDatesList.length],
       customer: customer,
       channel: store.channelName || "Releasit COD Form",
-      total: orderTotal,
-      paymentStatus: paymentStatus,
-      fulfillmentStatus: fulfillmentStatus,
-      items: itemsCount,
-      hasItemDropdown: i === 1,
+      total: `${store.currencySymbol} ${isVoided ? "0.00" : price + ".00"}`,
+      paymentStatus: isVoided ? "Voided" : "Payment pending",
+      fulfillmentStatus: isVoided ? "Fulfillment not required" : "Unfulfilled",
+      items: isVoided ? "0 items" : "1 item",
+      hasItemDropdown: i % 15 === 1,
       deliveryStatus: "",
       deliveryMethod: "Free shipping",
       tags: "releasit_cod_form",
@@ -546,7 +564,36 @@ function renderOrdersTable() {
   if (!elements.ordersTableBody) return;
   elements.ordersTableBody.innerHTML = "";
 
-  if (filtered.length === 0) {
+  const totalFiltered = filtered.length;
+  const totalPages = Math.ceil(totalFiltered / ORDERS_PAGE_SIZE) || 1;
+  if (currentOrdersPage > totalPages) currentOrdersPage = totalPages;
+  if (currentOrdersPage < 1) currentOrdersPage = 1;
+
+  const startIdx = (currentOrdersPage - 1) * ORDERS_PAGE_SIZE;
+  const endIdx = Math.min(startIdx + ORDERS_PAGE_SIZE, totalFiltered);
+  const paginatedOrders = filtered.slice(startIdx, endIdx);
+
+  // Update pagination label and button states
+  const paginationLabel = document.getElementById("orders-pagination-label");
+  if (paginationLabel) {
+    if (totalFiltered === 0) {
+      paginationLabel.textContent = "0–0";
+    } else {
+      paginationLabel.textContent = `${startIdx + 1}–${endIdx}`;
+    }
+  }
+
+  const prevBtn = document.getElementById("orders-prev-page");
+  if (prevBtn) {
+    prevBtn.disabled = (currentOrdersPage <= 1);
+  }
+
+  const nextBtn = document.getElementById("orders-next-page");
+  if (nextBtn) {
+    nextBtn.disabled = (currentOrdersPage >= totalPages);
+  }
+
+  if (paginatedOrders.length === 0) {
     elements.ordersTableBody.innerHTML =
       '<tr><td colspan="13" style="height:96px;text-align:center;color:#616161;border-bottom:0">No orders found for this view</td></tr>';
     return;
@@ -558,7 +605,7 @@ function renderOrdersTable() {
   const badge = (cls, text) =>
     `<span class="op-badge ${cls}"><span class="op-badge-dot"></span>${text}</span>`;
 
-  filtered.forEach(order => {
+  paginatedOrders.forEach(order => {
     const isSelected = selectedOrderIds.has(order.id);
     const v = order.isVoided;
     const st = v ? "op-strike" : "";
@@ -820,6 +867,7 @@ function applyStoreData() {
 
 function switchStore(storeId) {
   currentStoreId = storeId;
+  currentOrdersPage = 1;
   const store = STORES_DATA[storeId];
   if (store) {
     currentPeriod = store.period.includes("30") ? "30days" : (store.period.includes("60") ? "60days" : "90days");
@@ -978,6 +1026,29 @@ function setupEventListeners() {
     switchView("orders");
   });
 
+  const ordersPrevBtn = document.getElementById("orders-prev-page");
+  if (ordersPrevBtn) {
+    ordersPrevBtn.addEventListener("click", () => {
+      if (currentOrdersPage > 1) {
+        currentOrdersPage--;
+        renderOrdersTable();
+      }
+    });
+  }
+
+  const ordersNextBtn = document.getElementById("orders-next-page");
+  if (ordersNextBtn) {
+    ordersNextBtn.addEventListener("click", () => {
+      const store = STORES_DATA[currentStoreId] || STORES_DATA[2];
+      const allOrders = generateOrdersForStore(store);
+      const totalPages = Math.ceil(allOrders.length / ORDERS_PAGE_SIZE) || 1;
+      if (currentOrdersPage < totalPages) {
+        currentOrdersPage++;
+        renderOrdersTable();
+      }
+    });
+  }
+
   const ordersPeriodBtn = document.getElementById("orders-period-btn");
   if (ordersPeriodBtn) {
     ordersPeriodBtn.addEventListener("click", () => {
@@ -1023,6 +1094,7 @@ function setupEventListeners() {
       document.querySelectorAll(".orders-filter-tab").forEach(t => t.classList.remove("is-current"));
       e.currentTarget.classList.add("is-current");
       currentOrderTab = e.currentTarget.dataset.tab;
+      currentOrdersPage = 1;
       const label = document.getElementById("orders-view-label");
       if (label) label.textContent = e.currentTarget.textContent;
       if (viewMenu) viewMenu.classList.add("hidden");
@@ -1044,6 +1116,7 @@ function setupEventListeners() {
   if (elements.ordersSearchInput) {
     elements.ordersSearchInput.addEventListener("input", (e) => {
       orderSearchQuery = e.target.value;
+      currentOrdersPage = 1;
       renderOrdersTable();
     });
   }
