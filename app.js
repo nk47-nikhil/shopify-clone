@@ -100,6 +100,205 @@ const STORES_DATA = {
       "Naveen Kumar", "Mohit Agarwal", "Sanjay Sharma", "Vikas Rathore", "Kunal Tiwari",
       "Mayank Sen", "Harsh Vardhan", "Sumit Roy", "Tarun Malhotra", "Vishal Dubey"
     ]
+  },
+  4: {
+    id: 4,
+    name: "Store 04",
+    tagline: "Dropdash Plus",
+    period: "Last 90 days",
+    productPrice: 549,
+    totalOrders: 2048,
+    sessions: "2,87,121",
+    totalSales: "₹ 11,24,352",
+    totalSalesRaw: 1124352,
+    orderCount: "2,046",
+    conversionRate: "3.46%",
+    growthSessions: "+21.5%",
+    growthSales: "+23.9%",
+    growthOrders: "+19.4%",
+    growthConversion: "+0.5%",
+    pendingOrdersCount: 45,
+    todayOrders: 0,
+    todayItems: 0,
+    todaySalesReversals: "₹ 0",
+    todayFulfilled: 0,
+    todayDelivered: 0,
+    currencySymbol: "₹",
+    avatarBg: "bg-[#8040b2]",
+    avatarText: "04",
+    color: "#8040b2",
+    startOrderNum: 2048,
+    channelName: "Releasit COD Form",
+    customerPool: [
+      "Divya Prakash", "Swati Reddy", "Simran Kaur", "Tarun Malhotra", "Kartik Chauhan",
+      "Vishal Dubey", "Sachin Yadav", "Gaurav Soni", "Abhishek Tiwari", "Manish Rawat"
+    ]
+  },
+  5: {
+    id: 5,
+    name: "Store 05",
+    tagline: "Dropdash Express",
+    period: "Last 90 days",
+    productPrice: 549,
+    totalOrders: 7486,
+    sessions: "3,87,121",
+    totalSales: "₹ 41,09,814",
+    totalSalesRaw: 4109814,
+    orderCount: "7,486",
+    conversionRate: "3.46%",
+    growthSessions: "+45.2%",
+    growthSales: "+52.7%",
+    growthOrders: "+48.9%",
+    growthConversion: "+0.92%",
+    pendingOrdersCount: 118,
+    todayOrders: 0,
+    todayItems: 0,
+    todaySalesReversals: "₹ 0",
+    todayFulfilled: 0,
+    todayDelivered: 0,
+    currencySymbol: "₹",
+    avatarBg: "bg-[#d72c0d]",
+    avatarText: "05",
+    color: "#d72c0d",
+    startOrderNum: 7486,
+    channelName: "Releasit COD Form",
+    customerPool: [
+      "Akash Bhatia", "Abhinav Shukla", "Rajesh Pillai", "Sunil Deshmukh", "Nikhil Trivedi",
+      "Alok Pandey", "Prashant Bhatt", "Manish Rawat", "Bhupesh Goswami", "Dinesh Kulkarni"
+    ]
+  },
+  6: {
+    id: 6,
+    name: "Store 06",
+    tagline: "Test Store",
+    period: "Last 30 days",
+    productPrice: 449,
+    totalOrders: 653,
+    sessions: "23,451",
+    totalSales: "₹ 2,93,197",
+    totalSalesRaw: 293197,
+    orderCount: "653",
+    conversionRate: "2.72%",
+    growthSessions: "+5.1%",
+    growthSales: "+7.4%",
+    growthOrders: "+6.0%",
+    growthConversion: "+0.2%",
+    pendingOrdersCount: 19,
+    todayOrders: 0,
+    todayItems: 0,
+    todaySalesReversals: "₹ 0",
+    todayFulfilled: 0,
+    todayDelivered: 0,
+    currencySymbol: "₹",
+    avatarBg: "bg-[#5c6ac4]",
+    avatarText: "06",
+    color: "#5c6ac4",
+    startOrderNum: 653,
+    channelName: "Online Store",
+    customerPool: [
+      "Test User Alpha", "Beta Customer", "Gamma Buyer", "Delta Client", "Epsilon Shopper",
+      "Rohan Roy", "Kavita Singh", "Amit Kumar", "Neha Sharma", "Vipin Joshi"
+    ]
+  },
+  7: {
+    id: 7,
+    name: "Store 07",
+    tagline: "Trend Pulse",
+    period: "Last 60 days",
+    productPrice: 499,
+    totalOrders: 4287,
+    sessions: "73,973",
+    totalSales: "₹ 21,39,213",
+    totalSalesRaw: 2139213,
+    orderCount: "4,287",
+    conversionRate: "6.72%",
+    growthSessions: "+38.6%",
+    growthSales: "+42.1%",
+    growthOrders: "+36.3%",
+    growthConversion: "+1.2%",
+    pendingOrdersCount: 52,
+    todayOrders: 0,
+    todayItems: 0,
+    todaySalesReversals: "₹ 0",
+    todayFulfilled: 0,
+    todayDelivered: 0,
+    currencySymbol: "₹",
+    avatarBg: "bg-[#00848e]",
+    avatarText: "07",
+    color: "#00848e",
+    startOrderNum: 4287,
+    channelName: "Releasit COD Form",
+    customerPool: [
+      "Ananya Mishra", "Gautam Gambhir", "Siddharth Sen", "Pooja Hegde", "Varun Dhawan",
+      "Karan Johar", "Aditya Roy", "Tara Sutaria", "Kiara Advani", "Kartik Aaryan"
+    ]
+  },
+  8: {
+    id: 8,
+    name: "Shopify UAE - Store 01",
+    tagline: "EVOC UAE Official",
+    period: "Last 60 days",
+    productPrice: 95,
+    totalOrders: 7592,
+    sessions: "73,973",
+    totalSales: "AED 7,21,240",
+    totalSalesRaw: 721240,
+    orderCount: "7,592",
+    conversionRate: "6.72%",
+    growthSessions: "+24.1%",
+    growthSales: "+31.8%",
+    growthOrders: "+28.5%",
+    growthConversion: "+0.95%",
+    pendingOrdersCount: 88,
+    todayOrders: 0,
+    todayItems: 0,
+    todaySalesReversals: "AED 0",
+    todayFulfilled: 0,
+    todayDelivered: 0,
+    currencySymbol: "AED",
+    avatarBg: "bg-[#b28b00]",
+    avatarText: "U1",
+    color: "#b28b00",
+    startOrderNum: 7592,
+    channelName: "Releasit COD Form",
+    customerPool: [
+      "Anoop Hameed", "Nadia -", "Jamal -", "Jirata -", "Jahangeerkhan -",
+      "Ahmed -", "Sameer -", "Hassan -", "Jawad Hassan", "Selva Kumar Kalidasan",
+      "Mohammad Abkar", "Askar -", "Imran Ali", "Aslam Farooqui", "Rashid Al-Nuaimi"
+    ]
+  },
+  9: {
+    id: 9,
+    name: "Shopify UAE - Store 02",
+    tagline: "Emirflow RC",
+    period: "Last 90 days",
+    productPrice: 78,
+    totalOrders: 2647,
+    sessions: "3,76,067",
+    totalSales: "AED 2,06,466",
+    totalSalesRaw: 206466,
+    orderCount: "2,647",
+    conversionRate: "3.07%",
+    growthSessions: "+19.4%",
+    growthSales: "+22.7%",
+    growthOrders: "+18.6%",
+    growthConversion: "+0.42%",
+    pendingOrdersCount: 42,
+    todayOrders: 0,
+    todayItems: 0,
+    todaySalesReversals: "AED 0",
+    todayFulfilled: 0,
+    todayDelivered: 0,
+    currencySymbol: "AED",
+    avatarBg: "bg-[#108043]",
+    avatarText: "U2",
+    color: "#108043",
+    startOrderNum: 2647,
+    channelName: "Online Store",
+    customerPool: [
+      "Tariq Al-Mansoor", "Fatima Al-Zahra", "Omar Farooq", "Zaid Bin-Khalid", "Layla Qasim",
+      "Hamza Al-Sayed", "Rashid Al-Nuaimi", "Sultan Al-Ghamdi", "Majid Al-Hassan", "Yasser Gaber"
+    ]
   }
 };
 
@@ -676,7 +875,33 @@ const METRIC_META = {
 };
 
 const CHART = { top: 120, bottom: 344, right: 592, labelGap: 22.4, xLabelY: 369.6, days: 31 };
-const SHAPE = STORES_DATA[2].charts; // reference shapes used to synthesise other stores' series
+const DEFAULT_CHART_SHAPE = {
+  sessions: {
+    current:  [16,23,11,14,29,15,16,41,62,45,54,55,52,48,60,51,59,50,29,0,0,0,0,0,1,0,2,1,1,2,0],
+    previous: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,1,1,1,1,2],
+    ticks: [0, 20, 40, 60, 80],
+    plotLeft: 64
+  },
+  sales: {
+    current:  [0,0,0,0,76,152,198,-116,392,301,455,455,-312,227,378,378,0,152,76,0,0,0,0,0,0,0,0,0,0,0,0],
+    previous: new Array(31).fill(0),
+    ticks: [-500, 0, 500, 1000],
+    plotLeft: 112.8
+  },
+  orders: {
+    current:  [0,0,0,0,1,2,2,2,5,4,6,6,2,3,6,7,1,3,2,0,0,0,0,0,0,0,0,0,0,0,0],
+    previous: new Array(31).fill(0),
+    ticks: [0, 2, 4, 6, 8],
+    plotLeft: 56.8
+  },
+  conversion: {
+    current:  new Array(31).fill(0),
+    previous: new Array(31).fill(0),
+    ticks: [0, 50, 100],
+    plotLeft: 80.8
+  }
+};
+const SHAPE = (STORES_DATA[2] && STORES_DATA[2].charts) ? STORES_DATA[2].charts : DEFAULT_CHART_SHAPE;
 
 let activeMetric = null;
 let metricHideTimer = null;
