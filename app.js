@@ -1469,4 +1469,10 @@ function refreshHeaderCharts() {
   if (activeMetric) renderMetricPopup(activeMetric);
 }
 
-document.addEventListener("DOMContentLoaded", init);
+document.addEventListener("DOMContentLoaded", async () => {
+  // Wait for DB data to load (falls back to hardcoded if it fails)
+  if (window._shopifyDBReady) {
+    try { await window._shopifyDBReady; } catch(e) { /* fallback data used */ }
+  }
+  init();
+});
