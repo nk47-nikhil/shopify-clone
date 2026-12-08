@@ -10,9 +10,18 @@
       { type: 'execute', stmt: { sql } },
       { type: 'close' }
     ]};
-    const r = await fetch('/api/query', {
+    const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.local');
+    const hasLocalCreds = typeof TURSO_URL !== 'undefined' && TURSO_URL && typeof TURSO_TOKEN !== 'undefined' && TURSO_TOKEN;
+    const endpoint = (isLocal && hasLocalCreds)
+      ? TURSO_URL.replace('libsql://', 'https://') + '/v2/pipeline'
+      : '/api/query';
+    const headers = { 'Content-Type': 'application/json' };
+    if (isLocal && hasLocalCreds) {
+      headers['Authorization'] = 'Bearer ' + TURSO_TOKEN;
+    }
+    const r = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify(body)
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -28,9 +37,10 @@
 
   async function loadShopifyFromTurso() {
     try {
-      const [stores, checkouts] = await Promise.all([
+      const [stores, checkouts, orders] = await Promise.all([
         tursoQuery('SELECT * FROM shopify_stores ORDER BY id'),
-        tursoQuery('SELECT * FROM shopify_checkouts ORDER BY id')
+        tursoQuery('SELECT * FROM shopify_checkouts ORDER BY id'),
+        tursoQuery('SELECT * FROM shopify_orders ORDER BY id DESC').catch(() => [])
       ]);
 
       if (!stores.length) {
@@ -38,15 +48,37 @@
         return;
       }
 
-      /* group checkouts by store_id */
+      /* group checkouts and orders by store_id */
       const checkoutsByStore = {};
       checkouts.forEach(c => {
         (checkoutsByStore[c.store_id] = checkoutsByStore[c.store_id] || []).push(c);
       });
 
+      const ordersByStore = {};
+      orders.forEach(o => {
+        (ordersByStore[o.store_id] = ordersByStore[o.store_id] || []).push({
+          id: parseInt(o.id, 10),
+          orderCode: o.order_code,
+          date: o.date_label || '',
+          customer: o.customer || '',
+          channel: o.channel || 'Online Store',
+          total: o.total || '₹ 0.00',
+          paymentStatus: o.payment_status || 'Payment pending',
+          fulfillmentStatus: o.fulfillment_status || 'Unfulfilled',
+          items: o.items || '1 item',
+          hasItemDropdown: false,
+          deliveryStatus: o.delivery_status || '',
+          deliveryMethod: o.delivery_method || 'Free shipping',
+          tags: o.tags || 'releasit_cod_form',
+          isVoided: Number(o.is_voided) === 1,
+          hasAlert: Number(o.is_voided) !== 1
+        });
+      });
+
       const newData = {};
       stores.forEach(s => {
         const storeCheckouts = checkoutsByStore[s.id] || [];
+        const storeOrders = ordersByStore[s.id] || [];
         let customerPool = [];
         try { customerPool = JSON.parse(s.customer_pool || '[]'); } catch(e) { customerPool = []; }
 
@@ -79,6 +111,7 @@
           startOrderNum: parseInt(s.total_orders) || 0,
           channelName: s.channel_name || 'Online Store',
           customerPool: customerPool,
+          dbOrders: storeOrders,
           abandonedCheckouts: storeCheckouts.map(c => ({
             id: c.checkout_id,
             created: c.created_label,
@@ -94,7 +127,7 @@
       Object.keys(STORES_DATA).forEach(k => delete STORES_DATA[k]);
       Object.assign(STORES_DATA, newData);
 
-      console.log('[Turso] Loaded ' + stores.length + ' shopify stores, ' + checkouts.length + ' checkouts');
+      console.log('[Turso] Loaded ' + stores.length + ' shopify stores, ' + orders.length + ' orders, ' + checkouts.length + ' checkouts');
     } catch (e) {
       console.warn('[Turso] Shopify load failed, using fallback data:', e);
     }

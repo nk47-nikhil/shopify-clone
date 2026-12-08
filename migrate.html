@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopify Clone — Migrate &amp; Seed</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .card { background: #1e293b; border-radius: 16px; padding: 32px; max-width: 600px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,.3); }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p.sub { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+    label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 4px; margin-top: 16px; }
+    input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: 14px; }
+    input:focus { outline: none; border-color: #6366f1; }
+    .btns { display: flex; gap: 12px; margin-top: 24px; }
+    button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .btn-migrate { background: #6366f1; color: #fff; }
+    .btn-migrate:hover { background: #4f46e5; }
+    .btn-seed { background: #10b981; color: #fff; }
+    .btn-seed:hover { background: #059669; }
+    .btn-clear { background: #ef4444; color: #fff; }
+    .btn-clear:hover { background: #dc2626; }
+    #log { margin-top: 20px; background: #0f172a; border-radius: 8px; padding: 16px; font-family: 'SF Mono', monospace; font-size: 13px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; line-height: 1.6; }
+    .ok { color: #10b981; }
+    .err { color: #ef4444; }
+    .info { color: #60a5fa; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>🛍️ Shopify Clone — Migrate &amp; Seed</h1>
+  <p class="sub">Create tables and seed sample data into your Turso database.</p>
+
+  <label>Turso DB URL</label>
+  <input id="url" placeholder="libsql://your-db-name-your-org.turso.io" />
+
+  <label>Turso Auth Token</label>
+  <input id="token" type="password" placeholder="paste your token here" />
+
+  <div class="btns">
+    <button class="btn-migrate" onclick="migrate()">🗄️ Migrate</button>
+    <button class="btn-seed" onclick="seed()">🌱 Seed</button>
+    <button class="btn-clear" onclick="clearAll()">🗑️ Clear</button>
+  </div>
+
+  <div id="log"></div>
+</div>
+
+<script>
+const logEl = document.getElementById('log');
+function log(msg, cls = '') { logEl.innerHTML += `<span class="${cls}">${msg}</span>\n`; logEl.scrollTop = logEl.scrollHeight; }
+
+async function turso(sql) {
+  const url = document.getElementById('url').value.trim().replace('libsql://', 'https://') + '/v2/pipeline';
+  const token = document.getElementById('token').value.trim();
+  if (!url || !token) { log('❌ Enter URL and Token first', 'err'); return null; }
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ requests: [{ type: 'execute', stmt: { sql } }, { type: 'close' }] })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
+  return res.json();
+}
+
+async function tursoBatch(sqls) {
+  const url = document.getElementById('url').value.trim().replace('libsql://', 'https://') + '/v2/pipeline';
+  const token = document.getElementById('token').value.trim();
+  if (!url || !token) { log('❌ Enter URL and Token first', 'err'); return null; }
+
+  const requests = sqls.map(sql => ({ type: 'execute', stmt: { sql } }));
+  requests.push({ type: 'close' });
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ requests })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
+  return res.json();
+}
+
+/* ── MIGRATE ── */
+async function migrate() {
+  log('── Migrating Shopify tables ──', 'info');
+  try {
+    await tursoBatch([
+      `CREATE TABLE IF NOT EXISTS shopify_stores (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         name TEXT NOT NULL,
+         tagline TEXT DEFAULT '',
+         period TEXT DEFAULT 'Last 60 days',
+         product_price REAL DEFAULT 499,
+         currency_symbol TEXT DEFAULT '₹',
+         total_orders INTEGER DEFAULT 0,
+         sessions TEXT DEFAULT '0',
+         total_sales TEXT DEFAULT '₹ 0',
+         total_sales_raw REAL DEFAULT 0,
+         conversion_rate TEXT DEFAULT '0%',
+         growth_sessions TEXT DEFAULT '+0%',
+         growth_sales TEXT DEFAULT '+0%',
+         growth_orders TEXT DEFAULT '+0%',
+         growth_conversion TEXT DEFAULT '+0%',
+         pending_orders INTEGER DEFAULT 0,
+         today_orders INTEGER DEFAULT 0,
+         today_items INTEGER DEFAULT 0,
+         today_fulfilled INTEGER DEFAULT 0,
+         today_delivered INTEGER DEFAULT 0,
+         avatar_bg TEXT DEFAULT 'bg-[#e5a000]',
+         avatar_text TEXT DEFAULT '01',
+         color TEXT DEFAULT '#e5a000',
+         channel_name TEXT DEFAULT 'Online Store',
+         customer_pool TEXT DEFAULT '[]',
+         created_at TEXT DEFAULT (datetime('now'))
+       )`,
+      `CREATE TABLE IF NOT EXISTS shopify_checkouts (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         store_id INTEGER NOT NULL REFERENCES shopify_stores(id) ON DELETE CASCADE,
+         checkout_id TEXT DEFAULT '',
+         created_label TEXT DEFAULT '',
+         customer TEXT DEFAULT '',
+         region TEXT DEFAULT 'India',
+         status TEXT DEFAULT 'Not recovered',
+         total TEXT DEFAULT '₹ 0',
+         created_at TEXT DEFAULT (datetime('now'))
+       )`
+    ]);
+    log('✅ shopify_stores — created', 'ok');
+    log('✅ shopify_checkouts — created', 'ok');
+  } catch (e) {
+    log('❌ Migration failed: ' + e.message, 'err');
+  }
+}
+
+/* ── SEED ── */
+async function seed() {
+  log('── Seeding sample data ──', 'info');
+  try {
+    // Insert 2 sample stores
+    await tursoBatch([
+      `INSERT INTO shopify_stores (name, tagline, period, product_price, currency_symbol, total_orders, sessions, total_sales, total_sales_raw, conversion_rate, growth_sessions, growth_sales, growth_orders, growth_conversion, pending_orders, today_orders, today_items, today_fulfilled, today_delivered, avatar_bg, avatar_text, color, channel_name, customer_pool)
+       VALUES ('NiksStore', 'Premium lifestyle products', 'Last 60 days', 499, '₹', 156, '4,820', '₹ 77,844', 77844, '3.24%', '+12%', '+18%', '+15%', '+8%', 12, 8, 10, 5, 3, 'bg-[#e5a000]', '01', '#e5a000', 'Online Store', '["Rahul Sharma","Priya Singh","Amit Patel","Neha Gupta","Vikram Reddy","Anita Verma","Suresh Kumar","Pooja Nair","Deepak Joshi","Kavita Rao"]')`,
+
+      `INSERT INTO shopify_stores (name, tagline, period, product_price, currency_symbol, total_orders, sessions, total_sales, total_sales_raw, conversion_rate, growth_sessions, growth_sales, growth_orders, growth_conversion, pending_orders, today_orders, today_items, today_fulfilled, today_delivered, avatar_bg, avatar_text, color, channel_name, customer_pool)
+       VALUES ('TrendVault', 'Trending gadgets & accessories', 'Last 60 days', 799, '₹', 98, '3,150', '₹ 78,302', 78302, '3.11%', '+8%', '+14%', '+10%', '+5%', 7, 5, 6, 3, 2, 'bg-[#3b82f6]', '02', '#3b82f6', 'Online Store', '["Arjun Mehta","Sneha Kapoor","Ravi Shankar","Meera Iyer","Karan Malhotra","Divya Pillai","Rohit Saxena","Anjali Deshmukh","Nitin Agarwal","Shalini Bhat"]')`
+    ]);
+    log('✅ 2 stores inserted', 'ok');
+
+    // Seed abandoned checkouts for store 1
+    await tursoBatch([
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (1, '#10045', '2 hours ago', 'Rahul Sharma', 'India', 'Not recovered', '₹ 1,497')`,
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (1, '#10044', '5 hours ago', 'Priya Singh', 'India', 'Not recovered', '₹ 998')`,
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (1, '#10043', 'Yesterday', 'Amit Patel', 'India', 'Recovered', '₹ 2,495')`,
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (1, '#10042', 'Yesterday', 'Neha Gupta', 'India', 'Not recovered', '₹ 499')`,
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (1, '#10041', '2 days ago', 'Vikram Reddy', 'India', 'Recovered', '₹ 1,996')`
+    ]);
+    log('✅ 5 checkouts for store 1 (NiksStore)', 'ok');
+
+    // Seed abandoned checkouts for store 2
+    await tursoBatch([
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (2, '#20032', '1 hour ago', 'Arjun Mehta', 'India', 'Not recovered', '₹ 2,397')`,
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (2, '#20031', '4 hours ago', 'Sneha Kapoor', 'India', 'Not recovered', '₹ 799')`,
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (2, '#20030', 'Yesterday', 'Ravi Shankar', 'India', 'Recovered', '₹ 1,598')`,
+      `INSERT INTO shopify_checkouts (store_id, checkout_id, created_label, customer, region, status, total)
+       VALUES (2, '#20029', '3 days ago', 'Meera Iyer', 'India', 'Not recovered', '₹ 3,196')`
+    ]);
+    log('✅ 4 checkouts for store 2 (TrendVault)', 'ok');
+
+    log('🎉 Seeding complete!', 'ok');
+  } catch (e) {
+    log('❌ Seed failed: ' + e.message, 'err');
+  }
+}
+
+/* ── CLEAR ── */
+async function clearAll() {
+  if (!confirm('This will DELETE all data from shopify_stores and shopify_checkouts. Continue?')) return;
+  log('── Clearing all shopify data ──', 'info');
+  try {
+    await tursoBatch([
+      'DELETE FROM shopify_checkouts',
+      'DELETE FROM shopify_stores'
+    ]);
+    log('✅ All shopify data cleared', 'ok');
+  } catch (e) {
+    log('❌ Clear failed: ' + e.message, 'err');
+  }
+}
+</script>
+</body>
+</html>

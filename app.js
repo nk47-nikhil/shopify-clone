@@ -427,6 +427,9 @@ function init() {
 
 // Generate distinct orders for the chosen store
 function generateOrdersForStore(store) {
+  if (Array.isArray(store.dbOrders) && store.dbOrders.length > 0) {
+    return store.dbOrders;
+  }
   if (Array.isArray(store.orders)) {
     const price = store.productPrice;
     return store.orders.map(([num, date, customer, flag]) => {
