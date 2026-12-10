@@ -229,6 +229,7 @@ body {
   width: 24px;
   height: 24px;
   display: block;
+  object-fit: contain;
 }
 .sb-toggle {
   position: absolute;
