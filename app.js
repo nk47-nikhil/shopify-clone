@@ -275,7 +275,7 @@ const STORES_DATA = {
     id: 8,
     name: "Shopify UAE - Store 01",
     tagline: "EVOC UAE Official",
-    period: "Last 60 days",
+    period: "Last 6 months",
     productPrice: 95,
     totalOrders: 7592,
     sessions: "73,973",
@@ -415,7 +415,7 @@ function init() {
     currentPeriod = savedPeriod;
   } else {
     const store = STORES_DATA[currentStoreId] || STORES_DATA[2];
-    currentPeriod = store.period.includes("30") ? "30days" : (store.period.includes("60") ? "60days" : "90days");
+    currentPeriod = periodStringToKey(store.period);
   }
 
   setupEventListeners();
@@ -680,27 +680,193 @@ function renderAbandonedTable() {
 
 // Apply Store Data to entire UI
 // Dynamic Date Range Calculation
-let currentPeriod = "90days";
+let currentPeriod = "30days";
+
+function periodStringToKey(periodStr) {
+  const p = String(periodStr || "").toLowerCase();
+  if (p.includes("6 month")) return "6months";
+  if (p.includes("12 month")) return "12months";
+  if (p.includes("30")) return "30days";
+  if (p.includes("60")) return "60days";
+  if (p.includes("90")) return "90days";
+  if (p.includes("7")) return "7days";
+  if (p.includes("today")) return "today";
+  return "30days";
+}
+
+function getTodayDate() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function formatYMD(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function parseYMD(s) {
+  if (!s) return null;
+  const parts = String(s).split("-").map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return null;
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
+function addDays(d, delta) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
+}
+
+function addMonths(d, delta) {
+  return new Date(d.getFullYear(), d.getMonth() + delta, d.getDate());
+}
+
+function diffDaysInclusive(a, b) {
+  const ms = new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate());
+  return Math.max(1, Math.round(ms / 86400000) + 1);
+}
+
+function formatRangeSummary(start, end) {
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const sd = start.getDate();
+  const sm = months[start.getMonth()];
+  const sy = start.getFullYear();
+  const ed = end.getDate();
+  const em = months[end.getMonth()];
+  const ey = end.getFullYear();
+  if (sy === ey && start.getMonth() === end.getMonth() && sd === ed) {
+    return `${ed} ${em} ${ey}`;
+  }
+  if (sy === ey) {
+    return `${sd} ${sm} – ${ed} ${em} ${ey}`;
+  }
+  return `${sd} ${sm} ${sy} – ${ed} ${em} ${ey}`;
+}
+
+function parsePeriodDescriptor(period) {
+  const today = getTodayDate();
+  const p = String(period || "30days");
+
+  if (p === "today") {
+    return { rangeKey: "today", start: today, end: today, targetDays: 1, periodLabel: "Today", preset: "today" };
+  }
+  if (p === "yesterday") {
+    const y = addDays(today, -1);
+    return { rangeKey: "yesterday", start: y, end: y, targetDays: 1, periodLabel: "Yesterday", preset: "yesterday" };
+  }
+  if (p === "bfcm2026") {
+    const s = new Date(2026, 10, 27);
+    const e = new Date(2026, 10, 30);
+    return { rangeKey: "bfcm2026", start: s, end: e, targetDays: 4, periodLabel: "BFCM 2026", preset: "bfcm2026" };
+  }
+  if (p === "bfcm_prev") {
+    const s = new Date(2025, 10, 28);
+    const e = new Date(2025, 11, 1);
+    return { rangeKey: "bfcm_prev", start: s, end: e, targetDays: 4, periodLabel: "BFCM 2025", preset: "bfcm_prev" };
+  }
+  if (p === "period_to_date") {
+    const s = new Date(today.getFullYear(), today.getMonth(), 1);
+    return { rangeKey: "period_to_date", start: s, end: today, targetDays: diffDaysInclusive(s, today), periodLabel: "Month to date", preset: "period_to_date" };
+  }
+  if (p === "quarters") {
+    const qStartMonth = Math.floor(today.getMonth() / 3) * 3;
+    const s = new Date(today.getFullYear(), qStartMonth, 1);
+    return { rangeKey: "quarters", start: s, end: today, targetDays: diffDaysInclusive(s, today), periodLabel: `Q${Math.floor(today.getMonth() / 3) + 1} ${today.getFullYear()}`, preset: "quarters" };
+  }
+  if (p.startsWith("custom:")) {
+    const parts = p.split(":");
+    const s = parseYMD(parts[1]) || addDays(today, -30);
+    const e = parseYMD(parts[2]) || today;
+    const start = s <= e ? s : e;
+    const end = s <= e ? e : s;
+    return { rangeKey: "custom", start, end, targetDays: diffDaysInclusive(start, end), periodLabel: formatRangeSummary(start, end), preset: "custom" };
+  }
+  if (p.startsWith("last:")) {
+    const [, numStr, unit, incStr] = p.split(":");
+    const num = Math.max(1, parseInt(numStr, 10) || 30);
+    const incToday = incStr !== "0";
+    const end = incToday ? today : addDays(today, -1);
+    let start;
+    let targetDays = num;
+    if (unit === "weeks") {
+      targetDays = num * 7;
+      start = addDays(end, -targetDays);
+    } else if (unit === "months") {
+      start = addMonths(end, -num);
+      targetDays = num === 6 ? 180 : (num === 12 ? 365 : diffDaysInclusive(start, end));
+    } else if (unit === "years") {
+      start = new Date(end.getFullYear() - num, end.getMonth(), end.getDate());
+      targetDays = num * 365;
+    } else {
+      targetDays = num;
+      start = addDays(end, -num);
+    }
+    const unitLabel = num === 1 ? unit.slice(0, -1) : unit;
+    const rangeKey = `${num}${unit}`;
+    return { rangeKey, start, end, targetDays, periodLabel: `Last ${num} ${unitLabel}`, preset: "last", num, unit, incToday };
+  }
+
+  // Standard shorthand keys: 7days, 30days, 60days, 90days, 6months, 12months
+  if (p === "6months" || p.includes("6 month")) {
+    const start = addMonths(today, -6);
+    return { rangeKey: "6months", start, end: today, targetDays: 180, periodLabel: "Last 6 months", preset: "last", num: 6, unit: "months", incToday: true };
+  }
+  if (p === "12months" || p.includes("12 month")) {
+    const start = addMonths(today, -12);
+    return { rangeKey: "12months", start, end: today, targetDays: 365, periodLabel: "Last 12 months", preset: "last", num: 12, unit: "months", incToday: true };
+  }
+  const dayMatch = p.match(/(\d+)/);
+  const days = dayMatch ? parseInt(dayMatch[1], 10) : 30;
+  const start = addDays(today, -days);
+  return { rangeKey: `${days}days`, start, end: today, targetDays: days, periodLabel: `Last ${days} days`, preset: "last", num: days, unit: "days", incToday: true };
+}
 
 function getStoreMetricsForPeriod(store, period) {
-  // Base days for this store
   let baseDays = 90;
-  if (store.period.includes("30")) baseDays = 30;
-  else if (store.period.includes("60")) baseDays = 60;
-  else if (store.period.includes("90")) baseDays = 90;
+  const sp = String(store.period || "").toLowerCase();
+  if (sp.includes("6 month")) baseDays = 180;
+  else if (sp.includes("12 month")) baseDays = 365;
+  else if (sp.includes("30")) baseDays = 30;
+  else if (sp.includes("60")) baseDays = 60;
+  else if (sp.includes("90")) baseDays = 90;
 
-  let targetDays = baseDays;
-  if (period === "today") targetDays = 1;
-  else if (period === "7days" || (typeof period === "string" && period.includes("7"))) targetDays = 7;
-  else if (period === "30days" || (typeof period === "string" && period.includes("30"))) targetDays = 30;
-  else if (period === "60days" || (typeof period === "string" && period.includes("60"))) targetDays = 60;
-  else if (period === "90days" || (typeof period === "string" && period.includes("90"))) targetDays = 90;
-
-  const ratio = targetDays / baseDays;
+  const desc = parsePeriodDescriptor(period);
+  const targetDays = desc.targetDays;
+  const startStr = formatYMD(desc.start);
+  const endStr = formatYMD(desc.end);
 
   const baseOrders = store.totalOrders || parseNum(store.orderCount);
   const baseSessions = parseNum(store.sessions);
   const baseSales = store.totalSalesRaw || (baseOrders * store.productPrice);
+
+  const isIndia = store.currencySymbol === "₹";
+  const numFmt = new Intl.NumberFormat(isIndia ? "en-IN" : "en-US");
+
+  // Check Turso dateRangeOverrides first
+  const overrides = Array.isArray(store.dateRangeOverrides) ? store.dateRangeOverrides : [];
+  const ov = overrides.find(o => o.startDate && o.endDate && o.startDate === startStr && o.endDate === endStr)
+    || overrides.find(o => o.rangeKey && o.rangeKey === desc.rangeKey)
+    || overrides.find(o => !o.startDate && !o.endDate && o.daysCount === targetDays);
+
+  if (ov) {
+    const orders = parseInt(ov.ordersCount, 10) || 0;
+    const sessions = ov.sessionsCount ? parseNum(ov.sessionsCount) : Math.round(baseSessions * (orders / Math.max(1, baseOrders)));
+    const salesRaw = ov.totalSales ? parseNum(ov.totalSales) : Math.round(orders * (store.productPrice || (baseSales / Math.max(1, baseOrders))));
+    const salesFormatted = ov.totalSales && String(ov.totalSales).trim() ? ov.totalSales : `${store.currencySymbol} ${numFmt.format(salesRaw)}`;
+    return {
+      sessions: numFmt.format(sessions),
+      sessionsRaw: sessions,
+      orders: numFmt.format(orders),
+      ordersRaw: orders,
+      sales: salesFormatted,
+      salesRaw: salesRaw,
+      conversionRate: ov.conversionRate || store.conversionRate,
+      growthSessions: store.growthSessions,
+      periodLabel: desc.periodLabel
+    };
+  }
+
+  const ratio = targetDays / baseDays;
 
   let orders = Math.round(baseOrders * ratio);
   let sessions = Math.round(baseSessions * ratio);
@@ -713,9 +879,6 @@ function getStoreMetricsForPeriod(store, period) {
     salesRaw = baseSales;
   }
 
-  const isIndia = store.currencySymbol === "₹";
-  const numFmt = new Intl.NumberFormat(isIndia ? "en-IN" : "en-US");
-
   return {
     sessions: numFmt.format(sessions),
     sessionsRaw: sessions,
@@ -725,7 +888,7 @@ function getStoreMetricsForPeriod(store, period) {
     salesRaw: salesRaw,
     conversionRate: store.conversionRate,
     growthSessions: store.growthSessions,
-    periodLabel: targetDays === 1 ? "Today" : `Last ${targetDays} days`
+    periodLabel: desc.periodLabel
   };
 }
 
@@ -873,7 +1036,7 @@ function switchStore(storeId) {
   currentOrdersPage = 1;
   const store = STORES_DATA[storeId];
   if (store) {
-    currentPeriod = store.period.includes("30") ? "30days" : (store.period.includes("60") ? "60days" : "90days");
+    currentPeriod = periodStringToKey(store.period);
     localStorage.setItem("shopify_selected_period", currentPeriod);
   }
   closeStoreSwitcher();
@@ -986,30 +1149,227 @@ function toggleStoreSwitcher() {
 }
 
 function setupEventListeners() {
-  // Date picker dropdown toggle & selection
+  // Interactive Shopify-style Calendar Date Range Picker
   const homeDateBanner = document.getElementById("home-date-banner");
   const homeDateMenu = document.getElementById("home-date-menu");
   const homeDateChevron = document.getElementById("home-date-chevron");
 
   if (homeDateBanner && homeDateMenu) {
+    const dpLastNum = document.getElementById("dp-last-num");
+    const dpLastUnit = document.getElementById("dp-last-unit");
+    const dpIncludeToday = document.getElementById("dp-include-today");
+    const dpLeftTitle = document.getElementById("dp-left-month-title");
+    const dpRightTitle = document.getElementById("dp-right-month-title");
+    const dpLeftGrid = document.getElementById("dp-left-grid");
+    const dpRightGrid = document.getElementById("dp-right-grid");
+    const dpSummary = document.getElementById("dp-range-summary");
+    const dpPrevMonth = document.getElementById("dp-prev-month");
+    const dpNextMonth = document.getElementById("dp-next-month");
+    const dpCancelBtn = document.getElementById("dp-cancel-btn");
+    const dpApplyBtn = document.getElementById("dp-apply-btn");
+
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    let draftPreset = "last";
+    let draftStart = addDays(getTodayDate(), -30);
+    let draftEnd = getTodayDate();
+    let draftNum = 30;
+    let draftUnit = "days";
+    let draftIncludeToday = true;
+    let viewRightYear = getTodayDate().getFullYear();
+    let viewRightMonth = getTodayDate().getMonth();
+    let customClickAnchor = null;
+
+    function syncDraftFromCurrent() {
+      const desc = parsePeriodDescriptor(currentPeriod);
+      draftPreset = desc.preset || "last";
+      draftStart = new Date(desc.start.getTime());
+      draftEnd = new Date(desc.end.getTime());
+      draftNum = desc.num || 30;
+      draftUnit = desc.unit || "days";
+      draftIncludeToday = desc.incToday !== false;
+      viewRightYear = draftEnd.getFullYear();
+      viewRightMonth = draftEnd.getMonth();
+      customClickAnchor = null;
+      renderCalendarUI();
+    }
+
+    function renderMonthGrid(container, year, month) {
+      if (!container) return;
+      container.innerHTML = "";
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayTime = getTodayDate().getTime();
+      const startTime = new Date(draftStart.getFullYear(), draftStart.getMonth(), draftStart.getDate()).getTime();
+      const endTime = new Date(draftEnd.getFullYear(), draftEnd.getMonth(), draftEnd.getDate()).getTime();
+
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement("span");
+        blank.className = "h-8";
+        container.appendChild(blank);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(year, month, d);
+        const t = cellDate.getTime();
+        const isStart = t === startTime;
+        const isEnd = t === endTime;
+        const isBetween = t > startTime && t < endTime;
+        const isFuture = t > todayTime;
+
+        const wrap = document.createElement("div");
+        wrap.className = "h-8 flex items-center justify-center relative";
+        if (isBetween) wrap.className += " bg-[#f1f1f1]";
+        else if (isStart && startTime < endTime) wrap.className += " bg-gradient-to-r from-transparent via-transparent to-[#f1f1f1]";
+        else if (isEnd && startTime < endTime) wrap.className += " bg-gradient-to-l from-transparent via-transparent to-[#f1f1f1]";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(d);
+        btn.className = "w-7 h-7 rounded-full text-[12px] flex items-center justify-center cursor-pointer transition-colors relative z-10 ";
+        if (isStart || isEnd) {
+          btn.className += "bg-[#1a1a1a] text-white font-semibold";
+        } else if (isFuture) {
+          btn.className += "text-[#b5b5b5] hover:bg-[#f5f5f5]";
+        } else {
+          btn.className += "text-[#303030] hover:bg-[#e8e8e8]";
+        }
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          draftPreset = "custom";
+          if (!customClickAnchor) {
+            customClickAnchor = cellDate;
+            draftStart = cellDate;
+            draftEnd = cellDate;
+          } else {
+            if (cellDate.getTime() < customClickAnchor.getTime()) {
+              draftStart = cellDate;
+              draftEnd = customClickAnchor;
+            } else {
+              draftStart = customClickAnchor;
+              draftEnd = cellDate;
+            }
+            customClickAnchor = null;
+          }
+          renderCalendarUI();
+        });
+
+        wrap.appendChild(btn);
+        container.appendChild(wrap);
+      }
+    }
+
+    function renderCalendarUI() {
+      document.querySelectorAll(".dp-preset-btn").forEach(btn => {
+        const active = btn.dataset.preset === draftPreset;
+        btn.classList.toggle("bg-[#f1f1f1]", active);
+        btn.classList.toggle("font-medium", active);
+      });
+
+      if (dpLastNum) dpLastNum.value = String(draftNum);
+      if (dpLastUnit) dpLastUnit.value = draftUnit;
+      if (dpIncludeToday) dpIncludeToday.checked = draftIncludeToday;
+
+      const leftDate = new Date(viewRightYear, viewRightMonth - 1, 1);
+      const rightDate = new Date(viewRightYear, viewRightMonth, 1);
+
+      if (dpLeftTitle) dpLeftTitle.textContent = `${monthNames[leftDate.getMonth()]} ${leftDate.getFullYear()}`;
+      if (dpRightTitle) dpRightTitle.textContent = `${monthNames[rightDate.getMonth()]} ${rightDate.getFullYear()}`;
+
+      renderMonthGrid(dpLeftGrid, leftDate.getFullYear(), leftDate.getMonth());
+      renderMonthGrid(dpRightGrid, rightDate.getFullYear(), rightDate.getMonth());
+
+      if (dpSummary) dpSummary.textContent = formatRangeSummary(draftStart, draftEnd);
+    }
+
+    function applyLastControlsToDates() {
+      draftPreset = "last";
+      draftNum = Math.max(1, parseInt(dpLastNum?.value, 10) || 30);
+      draftUnit = dpLastUnit?.value || "days";
+      draftIncludeToday = dpIncludeToday ? dpIncludeToday.checked : true;
+      const key = `last:${draftNum}:${draftUnit}:${draftIncludeToday ? 1 : 0}`;
+      const desc = parsePeriodDescriptor(key);
+      draftStart = desc.start;
+      draftEnd = desc.end;
+      viewRightYear = draftEnd.getFullYear();
+      viewRightMonth = draftEnd.getMonth();
+      renderCalendarUI();
+    }
+
+    document.querySelectorAll(".dp-preset-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const preset = btn.dataset.preset;
+        draftPreset = preset;
+        customClickAnchor = null;
+        if (preset === "last") {
+          applyLastControlsToDates();
+          return;
+        }
+        const desc = parsePeriodDescriptor(preset);
+        draftStart = desc.start;
+        draftEnd = desc.end;
+        viewRightYear = draftEnd.getFullYear();
+        viewRightMonth = draftEnd.getMonth();
+        renderCalendarUI();
+      });
+    });
+
+    if (dpLastNum) dpLastNum.addEventListener("input", applyLastControlsToDates);
+    if (dpLastUnit) dpLastUnit.addEventListener("change", applyLastControlsToDates);
+    if (dpIncludeToday) dpIncludeToday.addEventListener("change", applyLastControlsToDates);
+
+    if (dpPrevMonth) dpPrevMonth.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const d = new Date(viewRightYear, viewRightMonth - 1, 1);
+      viewRightYear = d.getFullYear();
+      viewRightMonth = d.getMonth();
+      renderCalendarUI();
+    });
+
+    if (dpNextMonth) dpNextMonth.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const d = new Date(viewRightYear, viewRightMonth + 1, 1);
+      viewRightYear = d.getFullYear();
+      viewRightMonth = d.getMonth();
+      renderCalendarUI();
+    });
+
+    if (dpCancelBtn) dpCancelBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      homeDateMenu.classList.add("hidden");
+      if (homeDateChevron) homeDateChevron.style.transform = "rotate(0deg)";
+    });
+
+    if (dpApplyBtn) dpApplyBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (draftPreset === "last") {
+        if (draftUnit === "days" && draftIncludeToday && [7, 30, 60, 90].includes(draftNum)) {
+          currentPeriod = `${draftNum}days`;
+        } else if (draftUnit === "months" && draftIncludeToday && [6, 12].includes(draftNum)) {
+          currentPeriod = `${draftNum}months`;
+        } else {
+          currentPeriod = `last:${draftNum}:${draftUnit}:${draftIncludeToday ? 1 : 0}`;
+        }
+      } else if (draftPreset === "custom") {
+        currentPeriod = `custom:${formatYMD(draftStart)}:${formatYMD(draftEnd)}`;
+      } else {
+        currentPeriod = draftPreset;
+      }
+      localStorage.setItem("shopify_selected_period", currentPeriod);
+      homeDateMenu.classList.add("hidden");
+      if (homeDateChevron) homeDateChevron.style.transform = "rotate(0deg)";
+      applyStoreData();
+    });
+
     homeDateBanner.addEventListener("click", (e) => {
       e.stopPropagation();
       const isHidden = homeDateMenu.classList.contains("hidden");
+      if (isHidden) syncDraftFromCurrent();
       homeDateMenu.classList.toggle("hidden", !isHidden);
       if (homeDateChevron) {
         homeDateChevron.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
       }
-    });
-
-    document.querySelectorAll(".hm-date-opt").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        currentPeriod = btn.dataset.period;
-        localStorage.setItem("shopify_selected_period", currentPeriod);
-        homeDateMenu.classList.add("hidden");
-        if (homeDateChevron) homeDateChevron.style.transform = "rotate(0deg)";
-        applyStoreData();
-      });
     });
 
     document.addEventListener("click", (e) => {
@@ -1056,7 +1416,7 @@ function setupEventListeners() {
   if (ordersPeriodBtn) {
     ordersPeriodBtn.addEventListener("click", () => {
       const store = STORES_DATA[currentStoreId] || STORES_DATA[2];
-      const basePeriodKey = store.period.includes("30") ? "30days" : (store.period.includes("60") ? "60days" : "90days");
+      const basePeriodKey = periodStringToKey(store.period);
       currentPeriod = (currentPeriod === "today") ? basePeriodKey : "today";
       localStorage.setItem("shopify_selected_period", currentPeriod);
       applyStoreData();

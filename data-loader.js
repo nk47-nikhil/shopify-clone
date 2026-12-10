@@ -37,10 +37,11 @@
 
   async function loadShopifyFromTurso() {
     try {
-      const [stores, checkouts, orders] = await Promise.all([
+      const [stores, checkouts, orders, dateRanges] = await Promise.all([
         tursoQuery('SELECT * FROM shopify_stores ORDER BY id'),
         tursoQuery('SELECT * FROM shopify_checkouts ORDER BY id'),
-        tursoQuery('SELECT * FROM shopify_orders ORDER BY id DESC').catch(() => [])
+        tursoQuery('SELECT * FROM shopify_orders ORDER BY id DESC').catch(() => []),
+        tursoQuery('SELECT * FROM shopify_store_date_ranges ORDER BY id').catch(() => [])
       ]);
 
       if (!stores.length) {
@@ -75,10 +76,27 @@
         });
       });
 
+      const dateRangesByStore = {};
+      dateRanges.forEach(r => {
+        (dateRangesByStore[r.store_id] = dateRangesByStore[r.store_id] || []).push({
+          id: parseInt(r.id, 10),
+          rangeKey: r.range_key || '',
+          rangeLabel: r.range_label || '',
+          startDate: r.start_date || '',
+          endDate: r.end_date || '',
+          daysCount: parseInt(r.days_count, 10) || 30,
+          ordersCount: parseInt(r.orders_count, 10) || 0,
+          sessionsCount: r.sessions_count || '',
+          totalSales: r.total_sales || '',
+          conversionRate: r.conversion_rate || ''
+        });
+      });
+
       const newData = {};
       stores.forEach(s => {
         const storeCheckouts = checkoutsByStore[s.id] || [];
         const storeOrders = ordersByStore[s.id] || [];
+        const storeDateRanges = dateRangesByStore[s.id] || [];
         let customerPool = [];
         try { customerPool = JSON.parse(s.customer_pool || '[]'); } catch(e) { customerPool = []; }
 
@@ -112,6 +130,7 @@
           channelName: s.channel_name || 'Online Store',
           customerPool: customerPool,
           dbOrders: storeOrders,
+          dateRangeOverrides: storeDateRanges,
           abandonedCheckouts: storeCheckouts.map(c => ({
             id: c.checkout_id,
             created: c.created_label,

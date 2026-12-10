@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shopify Admin</title>
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/webp" href="assets/shopify_bag_icon.webp">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
-  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="shortcut icon" href="assets/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/favicon-192x192.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
@@ -183,24 +183,102 @@
               </svg>
             </button>
 
-            <!-- Date Range Dropdown Popover -->
-            <div id="home-date-menu" class="hidden absolute left-[12px] top-[50px] w-52 bg-white rounded-xl shadow-xl border border-gray-200/80 py-1.5 z-50 text-[13px] text-gray-800">
-              <div class="px-3.5 py-1 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Date range</div>
-              <button type="button" data-period="today" class="hm-date-opt w-full text-left px-3.5 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer">
-                <span>Today (Nov 30)</span>
-              </button>
-              <button type="button" data-period="7days" class="hm-date-opt w-full text-left px-3.5 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer">
-                <span>Last 7 days (Nov 24 – Nov 30)</span>
-              </button>
-              <button type="button" data-period="30days" class="hm-date-opt w-full text-left px-3.5 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer font-medium">
-                <span>Last 30 days (Nov 1 – Nov 30)</span>
-              </button>
-              <button type="button" data-period="60days" class="hm-date-opt w-full text-left px-3.5 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer">
-                <span>Last 60 days (Oct 2 – Nov 30)</span>
-              </button>
-              <button type="button" data-period="90days" class="hm-date-opt w-full text-left px-3.5 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer font-medium">
-                <span>Last 90 days (Sep 2 – Nov 30)</span>
-              </button>
+            <!-- Date Range Calendar Popover -->
+            <div id="home-date-menu" class="hidden absolute left-[12px] top-[46px] w-[628px] max-w-[95vw] bg-white rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.14),0_2px_8px_rgba(0,0,0,0.06)] border border-[#e3e3e3] z-50 text-[13px] text-[#303030] overflow-hidden">
+              <div class="flex">
+                <!-- Left Presets Sidebar -->
+                <div class="w-[162px] shrink-0 border-r border-[#ebebeb] p-2 flex flex-col gap-0.5 bg-white">
+                  <button type="button" data-preset="bfcm2026" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f5f5f5] flex items-center justify-between cursor-pointer">
+                    <span>BFCM 2026</span>
+                    <span class="px-1.5 py-0.5 text-[10.5px] font-medium rounded-md bg-[#ccf1f8] text-[#005a6b] leading-none">New</span>
+                  </button>
+                  <button type="button" data-preset="today" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f5f5f5] cursor-pointer">
+                    <span>Today</span>
+                  </button>
+                  <button type="button" data-preset="yesterday" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f5f5f5] cursor-pointer">
+                    <span>Yesterday</span>
+                  </button>
+                  <button type="button" data-preset="last" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg bg-[#f1f1f1] font-medium cursor-pointer">
+                    <span>Last</span>
+                  </button>
+                  <button type="button" data-preset="period_to_date" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f5f5f5] cursor-pointer">
+                    <span>Period to date</span>
+                  </button>
+                  <div class="my-1 border-t border-[#f0f0f0]"></div>
+                  <button type="button" data-preset="bfcm_prev" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f5f5f5] leading-tight cursor-pointer">
+                    <span class="block">Black Friday</span>
+                    <span class="block">Cyber Monday</span>
+                  </button>
+                  <button type="button" data-preset="quarters" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f5f5f5] cursor-pointer">
+                    <span>Quarters</span>
+                  </button>
+                  <div class="my-1 border-t border-[#f0f0f0]"></div>
+                  <button type="button" data-preset="custom" class="dp-preset-btn w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#f5f5f5] cursor-pointer">
+                    <span>Custom range</span>
+                  </button>
+                </div>
+
+                <!-- Right Calendar Area -->
+                <div class="flex-1 flex flex-col justify-between bg-white">
+                  <div>
+                    <!-- Top Last N Units Controls -->
+                    <div id="dp-last-controls" class="px-4 pt-3.5 pb-2.5 flex items-center gap-2 text-[13px]">
+                      <span class="text-[#303030]">Last</span>
+                      <input id="dp-last-num" type="number" min="1" max="3650" value="30" class="w-[74px] h-[30px] px-2.5 rounded-lg border border-[#c9cccf] text-[13px] text-[#303030] focus:outline-none focus:border-[#303030]">
+                      <select id="dp-last-unit" class="h-[30px] px-2.5 rounded-lg border border-[#c9cccf] bg-white text-[13px] text-[#303030] focus:outline-none focus:border-[#303030] cursor-pointer">
+                        <option value="days" selected>Days</option>
+                        <option value="weeks">Weeks</option>
+                        <option value="months">Months</option>
+                        <option value="years">Years</option>
+                      </select>
+                      <label class="inline-flex items-center gap-1.5 ml-1.5 cursor-pointer select-none text-[12.5px] text-[#303030]">
+                        <input id="dp-include-today" type="checkbox" checked class="w-3.5 h-3.5 accent-[#1a1a1a] rounded cursor-pointer">
+                        <span>Include today</span>
+                      </label>
+                    </div>
+
+                    <!-- Dual Month Calendars -->
+                    <div class="px-4 pb-3 grid grid-cols-2 gap-5">
+                      <div>
+                        <div class="flex items-center justify-between mb-2">
+                          <button type="button" id="dp-prev-month" class="w-6 h-6 rounded-md hover:bg-[#f1f1f1] flex items-center justify-center text-[#616161] cursor-pointer" aria-label="Previous month">
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg>
+                          </button>
+                          <span id="dp-left-month-title" class="text-[12.5px] font-semibold text-[#303030]">November 2026</span>
+                          <span class="w-6"></span>
+                        </div>
+                        <div class="grid grid-cols-7 text-center text-[11px] font-medium text-[#616161] mb-1">
+                          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                        </div>
+                        <div id="dp-left-grid" class="grid grid-cols-7 text-center text-[12px]"></div>
+                      </div>
+
+                      <div>
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="w-6"></span>
+                          <span id="dp-right-month-title" class="text-[12.5px] font-semibold text-[#303030]">December 2026</span>
+                          <button type="button" id="dp-next-month" class="w-6 h-6 rounded-md hover:bg-[#f1f1f1] flex items-center justify-center text-[#616161] cursor-pointer" aria-label="Next month">
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+                          </button>
+                        </div>
+                        <div class="grid grid-cols-7 text-center text-[11px] font-medium text-[#616161] mb-1">
+                          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                        </div>
+                        <div id="dp-right-grid" class="grid grid-cols-7 text-center text-[12px]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Summary + Actions -->
+                  <div class="px-4 py-2.5 border-t border-[#ebebeb] flex items-center justify-between bg-white">
+                    <span id="dp-range-summary" class="text-[12.5px] text-[#616161]">10 Nov – 10 Dec 2026</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="dp-cancel-btn" class="px-3 py-1.5 rounded-lg border border-[#c9cccf] bg-white hover:bg-[#f6f6f7] text-[12.5px] font-medium text-[#303030] cursor-pointer">Cancel</button>
+                      <button type="button" id="dp-apply-btn" class="px-3 py-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#303030] text-white text-[12.5px] font-medium cursor-pointer">Apply</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="hm-metrics" id="home-metrics">
