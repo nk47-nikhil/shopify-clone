@@ -684,7 +684,9 @@ let currentPeriod = "30days";
 
 function periodStringToKey(periodStr) {
   const p = String(periodStr || "").toLowerCase();
+  if (p.includes("3 month")) return "3months";
   if (p.includes("6 month")) return "6months";
+  if (p.includes("9 month")) return "9months";
   if (p.includes("12 month")) return "12months";
   if (p.includes("30")) return "30days";
   if (p.includes("60")) return "60days";
@@ -793,7 +795,7 @@ function parsePeriodDescriptor(period) {
       start = addDays(end, -targetDays);
     } else if (unit === "months") {
       start = addMonths(end, -num);
-      targetDays = num === 6 ? 180 : (num === 12 ? 365 : diffDaysInclusive(start, end));
+      targetDays = num === 3 ? 90 : (num === 6 ? 180 : (num === 9 ? 270 : (num === 12 ? 365 : diffDaysInclusive(start, end))));
     } else if (unit === "years") {
       start = new Date(end.getFullYear() - num, end.getMonth(), end.getDate());
       targetDays = num * 365;
@@ -806,10 +808,18 @@ function parsePeriodDescriptor(period) {
     return { rangeKey, start, end, targetDays, periodLabel: `Last ${num} ${unitLabel}`, preset: "last", num, unit, incToday };
   }
 
-  // Standard shorthand keys: 7days, 30days, 60days, 90days, 6months, 12months
+  // Standard shorthand keys: 7days, 30days, 60days, 90days, 3months, 6months, 9months, 12months
+  if (p === "3months" || p.includes("3 month")) {
+    const start = addMonths(today, -3);
+    return { rangeKey: "3months", start, end: today, targetDays: 90, periodLabel: "Last 3 months", preset: "last", num: 3, unit: "months", incToday: true };
+  }
   if (p === "6months" || p.includes("6 month")) {
     const start = addMonths(today, -6);
     return { rangeKey: "6months", start, end: today, targetDays: 180, periodLabel: "Last 6 months", preset: "last", num: 6, unit: "months", incToday: true };
+  }
+  if (p === "9months" || p.includes("9 month")) {
+    const start = addMonths(today, -9);
+    return { rangeKey: "9months", start, end: today, targetDays: 270, periodLabel: "Last 9 months", preset: "last", num: 9, unit: "months", incToday: true };
   }
   if (p === "12months" || p.includes("12 month")) {
     const start = addMonths(today, -12);
@@ -824,7 +834,9 @@ function parsePeriodDescriptor(period) {
 function getStoreMetricsForPeriod(store, period) {
   let baseDays = 90;
   const sp = String(store.period || "").toLowerCase();
-  if (sp.includes("6 month")) baseDays = 180;
+  if (sp.includes("3 month")) baseDays = 90;
+  else if (sp.includes("6 month")) baseDays = 180;
+  else if (sp.includes("9 month")) baseDays = 270;
   else if (sp.includes("12 month")) baseDays = 365;
   else if (sp.includes("30")) baseDays = 30;
   else if (sp.includes("60")) baseDays = 60;
